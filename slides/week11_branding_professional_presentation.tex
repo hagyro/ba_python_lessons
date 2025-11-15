@@ -1,0 +1,659 @@
+\documentclass[xcolor=dvipsnames]{beamer}
+\usetheme{Berlin}
+\usecolortheme{default}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Code listing style
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\tiny,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b
+}
+
+% Title page
+\title{Εβδομάδα 11: Εταιρική Εμφάνιση και Επαγγελματική Παρουσίαση}
+\subtitle{Business Analytics - Python Course}
+\author{Prof. Charalampos Agiropoulos}
+\institute{University of Piraeus}
+\date{Academic Year 2025-26}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Περιεχόμενα}
+\tableofcontents
+\end{frame}
+
+\section{Μαθησιακοί Στόχοι}
+
+\begin{frame}{Μαθησιακοί Στόχοι}
+Μετά το τέλος αυτού του μαθήματος, θα μπορείτε να:
+\begin{itemize}
+    \item Προσαρμόζετε το dashboard με corporate branding
+    \item Δημιουργείτε custom themes με CSS
+    \item Βελτιστοποιείτε για διαφορετικές οθόνες
+    \item Παρουσιάζετε το dashboard επαγγελματικά
+    \item Τελειοποιείτε το final project για portfolio
+\end{itemize}
+\end{frame}
+
+\section{Η Σημασία της Εταιρικής Εμφάνισης}
+
+\begin{frame}{Γιατί το Branding Matters;}
+\textbf{Before Branding}:
+\begin{itemize}
+    \item Generic Streamlit default theme
+    \item Τυχαία χρώματα
+    \item Χωρίς λογότυπο
+    \item Δύσκολη ανάγνωση
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{After Branding}:
+\begin{itemize}
+    \item Επαγγελματική εμφάνιση
+    \item Συνεπή χρώματα (brand colors)
+    \item Λογότυπο και εταιρικό στυλ
+    \item Professional feel
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Impact}: Το branding αυξάνει την \textbf{credibility} και \textbf{adoption} κατά 50\%+
+\end{frame}
+
+\section{Custom CSS στο Streamlit}
+
+\begin{frame}[fragile]{Βασικό Setup}
+\begin{lstlisting}
+import streamlit as st
+
+# Custom CSS
+st.markdown("""
+    <style>
+    .main-header {
+        font-size: 3rem;
+        color: #1f77b4;
+        text-align: center;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
+# Use the custom style
+st.markdown('<h1 class="main-header">My Dashboard</h1>',
+            unsafe_allow_html=True)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Brand Colors (1/2)}
+\begin{lstlisting}
+import streamlit as st
+
+# Define brand colors
+PRIMARY_COLOR = "#1f77b4"  # Blue
+SECONDARY_COLOR = "#ff7f0e"  # Orange
+BACKGROUND_COLOR = "#f0f2f6"  # Light gray
+TEXT_COLOR = "#262730"  # Dark gray
+
+# Custom CSS
+st.markdown(f"""
+    <style>
+    /* Main container */
+    .stApp {{
+        background-color: {BACKGROUND_COLOR};
+    }}
+
+    /* Headers */
+    h1, h2, h3 {{
+        color: {PRIMARY_COLOR};
+        font-family: 'Arial', sans-serif;
+    }}
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Brand Colors (2/2)}
+\begin{lstlisting}
+    /* Metrics */
+    [data-testid="stMetricValue"] {{
+        color: {PRIMARY_COLOR};
+        font-size: 2rem;
+        font-weight: bold;
+    }}
+
+    /* Buttons */
+    .stButton>button {{
+        background-color: {PRIMARY_COLOR};
+        color: white;
+        border-radius: 8px;
+    }}
+
+    /* Sidebar */
+    [data-testid="stSidebar"] {{
+        background-color: {PRIMARY_COLOR};
+    }}
+    </style>
+""", unsafe_allow_html=True)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Custom Fonts}
+\begin{lstlisting}
+st.markdown("""
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+    /* Apply to all text */
+    * {
+        font-family: 'Roboto', sans-serif;
+    }
+
+    /* Headers with specific font */
+    h1 {
+        font-family: 'Roboto', sans-serif;
+        font-weight: 700;
+    }
+    </style>
+""", unsafe_allow_html=True)
+\end{lstlisting}
+
+\textbf{Popular Business Fonts}: Roboto, Open Sans, Montserrat, Lato, Poppins
+\end{frame}
+
+\section{Προσθήκη Λογοτύπου}
+
+\begin{frame}[fragile]{Λογότυπο στο Sidebar}
+\begin{lstlisting}
+import streamlit as st
+from PIL import Image
+
+# Load logo
+logo = Image.open('assets/logo.png')
+
+# Sidebar logo
+st.sidebar.image(logo, use_column_width=True)
+st.sidebar.markdown("---")
+st.sidebar.title("Filters")
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Λογότυπο στο Header}
+\begin{lstlisting}
+import streamlit as st
+
+col1, col2, col3 = st.columns([1, 6, 1])
+
+with col1:
+    st.image('assets/logo.png', width=80)
+
+with col2:
+    st.title("Sales Dashboard")
+    st.caption("Your Company Name | FY 2024")
+
+with col3:
+    st.image('assets/user_icon.png', width=50)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Favicon (Browser Tab Icon)}
+\begin{lstlisting}
+import streamlit as st
+
+st.set_page_config(
+    page_title="Sales Dashboard",
+    page_icon="assets/favicon.ico",  # or "" for emoji
+    layout="wide"
+)
+\end{lstlisting}
+\end{frame}
+
+\section{Complete Branded Dashboard Example}
+
+\begin{frame}[fragile]{Branded Dashboard - Setup (1/3)}
+\begin{lstlisting}
+import streamlit as st
+import pandas as pd
+import plotly.express as px
+
+# PAGE CONFIG
+st.set_page_config(
+    page_title="Acme Corp - Sales Dashboard",
+    page_icon="",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+# BRAND COLORS
+PRIMARY_COLOR = "#2E86AB"  # Blue
+SECONDARY_COLOR = "#A23B72"  # Purple
+ACCENT_COLOR = "#F18F01"  # Orange
+BG_COLOR = "#F8F9FA"
+TEXT_COLOR = "#2C3E50"
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Branded Dashboard - CSS (2/3)}
+\begin{lstlisting}
+# CUSTOM CSS
+st.markdown(f"""
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+    * {{
+        font-family: 'Inter', sans-serif;
+    }}
+
+    .stApp {{
+        background-color: {BG_COLOR};
+    }}
+
+    h1 {{
+        color: {PRIMARY_COLOR};
+        font-weight: 700;
+    }}
+
+    [data-testid="stSidebar"] {{
+        background: linear-gradient(180deg, {PRIMARY_COLOR} 0%, {SECONDARY_COLOR} 100%);
+    }}
+    </style>
+""", unsafe_allow_html=True)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Branded Dashboard - Content (3/3)}
+\begin{lstlisting}
+# SIDEBAR
+st.sidebar.markdown("""
+    <div style='text-align: center; padding: 1rem 0 2rem 0;'>
+        <h2 style='color: white;'>Acme Corp</h2>
+        <p style='color: rgba(255,255,255,0.8);'>Sales Analytics</p>
+    </div>
+""", unsafe_allow_html=True)
+
+# KPIs with custom styling
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+    st.markdown("<div class='metric-card'>", unsafe_allow_html=True)
+    st.metric(" Total Sales", "$2.3M", "+12.5%")
+    st.markdown("</div>", unsafe_allow_html=True)
+\end{lstlisting}
+\end{frame}
+
+\section{Responsive Design}
+
+\begin{frame}[fragile]{Mobile-Friendly Layout}
+\begin{lstlisting}
+import streamlit as st
+
+# For mobile: Stack vertically
+# For desktop: Side by side
+col1, col2 = st.columns([1, 1])  # Desktop: 2 columns
+# On mobile, Streamlit automatically stacks them!
+
+with col1:
+    st.metric("Sales", "$2.3M")
+
+with col2:
+    st.metric("Profit", "$286K")
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Responsive Charts}
+\begin{lstlisting}
+import plotly.express as px
+
+fig = px.bar(...)
+
+# Set responsive height
+fig.update_layout(
+    height=400,  # Desktop
+    autosize=True,  # Auto-adjust
+    margin=dict(l=20, r=20, t=40, b=20)  # Compact margins
+)
+
+st.plotly_chart(fig, use_container_width=True)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Responsive Font Sizes}
+\begin{lstlisting}
+st.markdown("""
+    <style>
+    /* Desktop */
+    h1 { font-size: 2.5rem; }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+        h1 { font-size: 1.8rem; }
+        [data-testid="stMetricValue"] { font-size: 1.5rem; }
+    }
+    </style>
+""", unsafe_allow_html=True)
+\end{lstlisting}
+\end{frame}
+
+\section{Theme System με Config}
+
+\begin{frame}[fragile]{Create .streamlit/config.toml}
+\begin{lstlisting}[language=bash]
+[theme]
+primaryColor = "#2E86AB"
+backgroundColor = "#F8F9FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#2C3E50"
+font = "sans serif"
+
+[server]
+headless = true
+port = 8501
+
+[browser]
+gatherUsageStats = false
+\end{lstlisting}
+
+\textbf{Usage}: Streamlit loads this theme automatically!
+\end{frame}
+
+\section{Advanced Branding Techniques}
+
+\begin{frame}[fragile]{Animated Header}
+\begin{lstlisting}
+st.markdown("""
+    <style>
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animated-header {
+        animation: fadeIn 1s ease-out;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
+st.markdown('<h1 class="animated-header">Welcome to the Dashboard</h1>',
+            unsafe_allow_html=True)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Glassmorphism Style (Modern Trend)}
+\begin{lstlisting}
+st.markdown("""
+    <style>
+    .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 2rem;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    </style>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+    <div class="glass-card">
+        <h3>Total Sales</h3>
+        <h1>$2.3M</h1>
+    </div>
+""", unsafe_allow_html=True)
+\end{lstlisting}
+\end{frame}
+
+\section{Presentation Best Practices}
+
+\begin{frame}{Το 30-Second Rule}
+\textbf{Executives έχουν μόνο 30 δευτερόλεπτα!}
+
+\vspace{0.5cm}
+Τα πρώτα 30 δευτερόλεπτα του dashboard πρέπει να δείχνουν:
+\begin{enumerate}
+    \item \textbf{Τι έγινε}: Top KPIs
+    \item \textbf{Αν είναι καλό ή κακό}: Green ↑ vs Red ↓
+    \item \textbf{Που να εστιάσουν}: Alerts, highlights
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Visual Hierarchy}
+\begin{verbatim}
+┌─────────────────────────────────────────┐
+│  HEADER (Logo, Title, Date)            │  ← Large
+├─────────────────────────────────────────┤
+│  KPIs (4 metrics)                       │  ← Very Large, Bold
+├─────────────────────────────────────────┤
+│  ALERTS (Warnings, Insights)            │  ← Colors
+├─────────────────────────────────────────┤
+│  PRIMARY CHARTS (2-3 main charts)       │  ← Medium
+├─────────────────────────────────────────┤
+│  SECONDARY CHARTS (Details)             │  ← Small
+├─────────────────────────────────────────┤
+│  DATA TABLES (Expandable)               │  ← Collapsible
+└─────────────────────────────────────────┘
+\end{verbatim}
+\end{frame}
+
+\begin{frame}{Storytelling Structure}
+\textbf{Every dashboard tells a story}:
+
+\begin{enumerate}
+    \item \textbf{Setup} (KPIs): "Here's where we are"
+    \item \textbf{Conflict} (Alerts): "Here's the problem"
+    \item \textbf{Rising Action} (Trends): "Here's how it happened"
+    \item \textbf{Climax} (Insights): "Here's the root cause"
+    \item \textbf{Resolution} (Recommendations): "Here's what to do"
+\end{enumerate}
+\end{frame}
+
+\section{Final Project Workshop}
+
+\begin{frame}{Project Checklist}
+\textbf{✅ Technical Excellence}:
+\begin{itemize}
+    \item Multi-page structure (3+ pages)
+    \item Modular code (utils/ folder)
+    \item Caching (@st.cache\_data)
+    \item Error handling
+    \item requirements.txt, README.md
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{✅ Content Quality}:
+\begin{itemize}
+    \item 6+ KPIs με context (YoY, targets)
+    \item 8+ charts (mix of types)
+    \item 3+ actionable insights
+    \item 5+ recommendations
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{✅ Branding \& Design}:
+\begin{itemize}
+    \item Custom colors (brand palette)
+    \item Logo, Custom CSS, Responsive design
+\end{itemize}
+\end{frame}
+
+\section{Presentation Tips}
+
+\begin{frame}{Παρουσιάζοντας το Dashboard (5 λεπτά)}
+\textbf{Minute 1: Intro}
+\begin{itemize}
+    \item "This dashboard helps [stakeholders] make [decisions]"
+    \item "Built with Streamlit, Plotly, Python"
+\end{itemize}
+
+\textbf{Minute 2: Demo - Overview Page}
+\begin{itemize}
+    \item Show KPIs, trends, alerts
+\end{itemize}
+
+\textbf{Minute 3: Demo - Details Page}
+\begin{itemize}
+    \item Drill down, interact with filters
+\end{itemize}
+
+\textbf{Minute 4: Demo - Insights Page}
+\begin{itemize}
+    \item Show key insights and recommendations
+\end{itemize}
+
+\textbf{Minute 5: Technical Highlights \& Q\&A}
+\begin{itemize}
+    \item Multi-page, custom branding, deployed
+\end{itemize}
+\end{frame}
+
+\section{Portfolio Preparation}
+
+\begin{frame}{README.md Template}
+\begin{verbatim}
+# Executive Sales Dashboard
+
+## Overview
+Interactive analytics dashboard built with Streamlit
+and Plotly
+
+**Live Demo**: [URL]
+
+## Features
+- Multi-page dashboard
+- 15+ interactive charts
+- Advanced filtering
+- Responsive design
+
+## Tech Stack
+- Python 3.11, Streamlit, Plotly, Pandas
+
+## Installation
+pip install -r requirements.txt
+streamlit run app.py
+\end{verbatim}
+\end{frame}
+
+\section{Deployment Final Checklist}
+
+\begin{frame}{Pre-Deployment}
+\begin{enumerate}
+    \item Test locally
+    \item Test filters (all combinations)
+    \item Test on different browsers
+    \item Test on mobile
+    \item Check for errors
+    \item Optimize performance
+\end{enumerate}
+
+\vspace{0.5cm}
+\textbf{requirements.txt}:
+\begin{verbatim}
+streamlit>=1.28.0
+pandas>=2.0.0
+plotly>=5.17.0
+openpyxl>=3.1.0
+Pillow>=10.0.0
+\end{verbatim}
+\end{frame}
+
+\section{Ασκήσεις Αυτο-Αξιολόγησης}
+
+\begin{frame}{Ασκήσεις Αυτο-Αξιολόγησης}
+\textbf{Level 1: Styling}
+\begin{enumerate}
+    \item Προσθέστε custom CSS για brand colors
+    \item Προσθέστε λογότυπο στο sidebar
+    \item Αλλάξτε το default font
+\end{enumerate}
+
+\vspace{0.3cm}
+\textbf{Level 2: Responsive Design}
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item Test το dashboard σε mobile
+    \item Προσαρμόστε font sizes
+    \item Βεβαιωθείτε ότι charts είναι readable
+\end{enumerate}
+
+\vspace{0.3cm}
+\textbf{Level 3: Professional Finish}
+\begin{enumerate}
+    \setcounter{enumi}{6}
+    \item Δημιουργήστε README με screenshots
+    \item Deploy στο Streamlit Cloud
+    \item Practice 5-minute presentation
+\end{enumerate}
+\end{frame}
+
+\section{Συμπέρασμα}
+
+\begin{frame}{Από Analyst σε Data Storyteller}
+\textbf{Τι Μάθατε (Weeks 7-11)}:
+
+\begin{itemize}
+    \item \textbf{Week 7}: Excel → Python
+    \item \textbf{Week 8}: Plotly (Interactive charts)
+    \item \textbf{Week 9}: Streamlit (First dashboard)
+    \item \textbf{Week 10}: Multi-page dashboards
+    \item \textbf{Week 11}: Branding \& Presentation
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Τι Μπορείτε Τώρα}:
+\begin{itemize}
+    \item Αναλύετε datasets με εκατομμύρια rows
+    \item Δημιουργείτε production-ready dashboards
+    \item Παρουσιάζετε insights στη διοίκηση
+    \item Deploy apps στο cloud
+\end{itemize}
+\end{frame}
+
+\section{Πρακτική Εργασία}
+
+\begin{frame}{Final Project Requirements}
+\textbf{Deliverables}:
+\begin{enumerate}
+    \item GitHub Repository με clean code
+    \item README.md με screenshots
+    \item Streamlit Cloud Deployment
+    \item Presentation Video (5 λεπτά)
+\end{enumerate}
+
+\vspace{0.5cm}
+\textbf{Grading Rubric (100 points)}:
+\begin{itemize}
+    \item \textbf{Technical} (40): Multi-page, modular, deployment
+    \item \textbf{Content} (30): Data quality, charts, insights
+    \item \textbf{Design} (20): Branding, UX, responsive
+    \item \textbf{Presentation} (10): README, demo video
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\centering
+\Huge Καλή Επιτυχία!
+
+\vspace{1cm}
+\normalsize
+Για ερωτήσεις: eClass Forum ή hagyropoulos@unipi.gr
+
+\vspace{0.5cm}
+\textit{Stay curious. Keep learning. Build amazing things.}
+\end{frame}
+
+\end{document}

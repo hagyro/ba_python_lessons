@@ -5,13 +5,14 @@
 This repository supports the **Business Analytics (Επιχειρηματική Αναλυτική)** course at the University of Piraeus, Master's Program in Economic and Business Strategy (ΜΠΣ Οικονομική και Επιχειρησιακή Στρατηγική).
 
 **Course Code**: OEP488
-**Instructor**: Prof. Charalampos Agyropoulos
+**Instructor**: Prof. Charalampos Agiropoulos
 **Academic Year**: 2025-26
 **Duration**: 11 weeks (33 hours total)
 
 ### Course Objectives
 
 Students learn to:
+
 - Apply Business Analytics principles (Descriptive, Diagnostic, Predictive, Prescriptive)
 - Create professional dashboards with Tableau
 - Manipulate data using Python/Pandas
@@ -21,12 +22,14 @@ Students learn to:
 ### Course Structure
 
 **Part A (Weeks 1-6)**: Tableau & Foundations
+
 - Introduction to Business Analytics, Big Data, AI, Industry 4.0
 - Tableau Public for data visualization
 - Descriptive and Diagnostic Analytics
 - Interactive dashboards and geographic visualizations
 
 **Part B (Weeks 7-11)**: Python & Custom Dashboards
+
 - Python fundamentals for data analysis
 - Interactive charts with Plotly
 - Web dashboards with Streamlit
@@ -57,6 +60,7 @@ numpy       # Numerical computations
 ### Dataset
 
 **Online Retail Dataset** (UK e-commerce)
+
 - **Source**: UCI ML Repository
 - **URL**: http://archive.ics.uci.edu/ml/datasets/online+retail
 - **Size**: 541,910 records
@@ -127,6 +131,7 @@ ba_python_lessons/
 ### Code Style
 
 Follow PEP 8 guidelines:
+
 - 4 spaces for indentation (no tabs)
 - Maximum line length: 88 characters (Black formatter default)
 - Docstrings for all functions and classes
@@ -151,6 +156,7 @@ def calculate_revenue(df: pd.DataFrame, year: int) -> float:
 ### Git Commit Messages
 
 Use clear, descriptive commit messages:
+
 ```
 ✅ Good:
 - "Add customer segmentation analysis"
@@ -170,6 +176,7 @@ Use clear, descriptive commit messages:
 ### Application Structure
 
 **Single-page app**:
+
 ```python
 # src/app.py
 import streamlit as st
@@ -210,14 +217,16 @@ if __name__ == "__main__":
 ```
 
 **Multi-page app**:
+
 - Use `pages/` directory
-- Files named with numeric prefixes (01_, 02_)
+- Files named with numeric prefixes (01*, 02*)
 - Each page is a separate Python file
 - Shared functions in `src/` directory
 
 ### Best Practices
 
 1. **Use caching**: Always cache data loading and expensive computations
+
    ```python
    @st.cache_data
    def load_data(filepath):
@@ -225,6 +234,7 @@ if __name__ == "__main__":
    ```
 
 2. **Responsive layouts**: Use columns for better organization
+
    ```python
    col1, col2, col3 = st.columns(3)
    with col1:
@@ -232,6 +242,7 @@ if __name__ == "__main__":
    ```
 
 3. **Error handling**: Provide user-friendly error messages
+
    ```python
    try:
        df = pd.read_csv(filepath)
@@ -253,12 +264,14 @@ if __name__ == "__main__":
 ### Common Analytics Tasks
 
 1. **Descriptive Analytics**
+
    - Summary statistics (mean, median, mode)
    - Distribution analysis
    - Trend identification
    - KPI calculation
 
 2. **Diagnostic Analytics**
+
    - Correlation analysis
    - Cohort analysis
    - Customer segmentation
@@ -326,6 +339,7 @@ fig.update_layout(
 ### Color Schemes
 
 Use professional, accessible color palettes:
+
 - **Primary**: Blues and grays for business context
 - **Diverging**: Red-Yellow-Green for performance metrics
 - **Categorical**: Distinct colors for different categories
@@ -343,26 +357,31 @@ Every project should include:
 # Project Title
 
 ## Business Problem
+
 [Clear description of the problem being solved]
 
 ## Dataset
+
 - Source: [UCI ML Repository / Custom]
 - Size: [Number of records]
 - Period: [Date range]
 - Key variables: [List main columns]
 
 ## Methodology
+
 1. Data cleaning and preprocessing
 2. Exploratory data analysis
 3. Visualization design
 4. Dashboard implementation
 
 ## Key Insights
+
 - [Insight 1 with supporting metric]
 - [Insight 2 with supporting metric]
 - [Insight 3 with supporting metric]
 
 ## Technical Stack
+
 - Python 3.11+
 - Streamlit
 - Pandas, Plotly
@@ -370,25 +389,34 @@ Every project should include:
 ## Installation
 
 \`\`\`bash
+
 # Clone repository
+
 git clone [repo-url]
 
 # Install dependencies
+
 pip install -r requirements.txt
+
 # OR using uv (recommended)
+
 uv pip install -r requirements.txt
 
 # Run application
+
 streamlit run src/app.py
 \`\`\`
 
 ## Usage
+
 [Instructions for using the dashboard]
 
 ## Demo
+
 [Screenshots or link to deployed app]
 
 ## Authors
+
 [Team members]
 ```
 
@@ -404,12 +432,14 @@ streamlit run src/app.py
 ## Project Assessment Criteria
 
 ### Tableau Project (100%)
+
 - **Analysis completeness** (35%): Comprehensive insights, multiple analytics types
 - **Visualization quality** (30%): Professional design, clear communication
 - **Functionality** (20%): Interactive features, filters, drill-down
 - **Written report** (15%): Business problem, methodology, recommendations
 
 ### Python/Streamlit Project (100%)
+
 - **Functionality** (30%): Works correctly, handles edge cases
 - **Customization/Originality** (25%): Unique features, creative solutions
 - **Code quality** (20%): Clean, organized, follows best practices
@@ -423,26 +453,31 @@ streamlit run src/app.py
 ### When helping students, prioritize:
 
 1. **Data Exploration**
+
    - Help load and inspect datasets
    - Identify data quality issues (missing values, outliers)
    - Suggest relevant analytics based on data structure
 
 2. **Code Organization**
+
    - Recommend modular structure (separate concerns)
    - Suggest appropriate file/directory organization
    - Encourage reusable functions
 
 3. **Debugging**
+
    - Help interpret error messages
    - Check data types and formats
    - Validate data pipelines
 
 4. **Visualization**
+
    - Recommend appropriate chart types
    - Help implement interactive features
    - Ensure professional appearance
 
 5. **Documentation**
+
    - Generate docstrings and comments
    - Help write clear README files
    - Create meaningful commit messages
@@ -453,6 +488,7 @@ streamlit run src/app.py
    - Promote code reusability
 
 ### Don't Do
+
 - Write entire projects from scratch (students must learn)
 - Over-complicate simple tasks
 - Use advanced techniques not covered in course
@@ -523,15 +559,18 @@ def test_clean_data():
 For showcasing projects:
 
 1. **Streamlit Community Cloud** (Recommended)
+
    - Free hosting for public repositories
    - URL: https://streamlit.io/cloud
    - Automatic deployment from GitHub
 
 2. **Render**
+
    - Free tier available
    - URL: https://render.com
 
 3. **Heroku**
+
    - Free tier with limitations
    - Requires Procfile
 
@@ -544,17 +583,20 @@ For showcasing projects:
 ## Resources
 
 ### Official Documentation
+
 - **Streamlit**: https://docs.streamlit.io
 - **Plotly**: https://plotly.com/python/
 - **Pandas**: https://pandas.pydata.org/docs/
 - **Tableau Public**: https://public.tableau.com/en-us/s/resources
 
 ### Course Materials
+
 - **eClass**: https://eclass.unipi.gr/courses/OEP488/
 - **Textbook**: "Visual Analytics with Tableau" by Alexander Loth
 - **Python Reference**: "Python for Data Analysis" by Wes McKinney
 
 ### Useful Tools
+
 - **Color Palettes**: https://coolors.co
 - **Icons**: https://streamlit-emoji-shortcodes-streamlit-app-gwckff.streamlit.app/
 - **Data Viz Best Practices**: https://www.storytellingwithdata.com/
@@ -569,6 +611,7 @@ For showcasing projects:
 **Forum**: eClass forum for general questions
 
 For technical issues (bugs, installation problems):
+
 - Post on eClass forum with details (OS, error messages, screenshots)
 
 ---
@@ -576,6 +619,7 @@ For technical issues (bugs, installation problems):
 ## Career Pathways
 
 Skills developed in this course prepare students for roles such as:
+
 - Business Analyst
 - Data Analyst
 - BI Analyst
@@ -599,6 +643,7 @@ Educational materials for University of Piraeus course OEP488.
 ---
 
 **Note for AI Assistants**: This repository is part of an educational course. When assisting students:
+
 - Encourage learning and understanding over quick solutions
 - Explain concepts and rationale behind recommendations
 - Promote best practices from the beginning

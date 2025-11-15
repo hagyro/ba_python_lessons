@@ -1,0 +1,430 @@
+\documentclass[xcolor=dvipsnames]{beamer}
+\usetheme{Berlin}
+\usecolortheme{default}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Code listing style
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\tiny,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b
+}
+
+% Title page
+\title{Εβδομάδα 12: Εισαγωγή στο AI-Assisted Coding με Google Gemini}
+\subtitle{Business Analytics - Python Course}
+\author{Prof. Charalampos Agiropoulos}
+\institute{University of Piraeus}
+\date{Academic Year 2025-26}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Περιεχόμενα}
+\tableofcontents
+\end{frame}
+
+\section{Μαθησιακοί Στόχοι}
+
+\begin{frame}{Μαθησιακοί Στόχοι}
+Μετά το τέλος αυτού του μαθήματος, θα μπορείτε να:
+\begin{itemize}
+    \item Κατανοείτε τη φιλοσοφία του AI-assisted coding
+    \item Εγκαθιστάτε και ρυθμίζετε το Google Gemini CLI
+    \item Χρησιμοποιείτε το Gemini για data analysis tasks
+    \item Δημιουργείτε αποτελεσματικά prompts
+    \item Αξιολογείτε και βελτιώνετε AI-generated κώδικα
+\end{itemize}
+\end{frame}
+
+\section{Τι είναι το Vibe Coding;}
+
+\begin{frame}{Ορισμός}
+\textbf{Vibe Coding}: Η συνεργατική προσέγγιση στην ανάπτυξη κώδικα όπου ο προγραμματιστής "οδηγεί" και το AI βοηθά.
+
+\vspace{0.5cm}
+\textbf{Βασικές Αρχές}:
+\begin{itemize}
+    \item \textbf{Human in the loop}: Εσείς παίρνετε τις αποφάσεις
+    \item \textbf{Iterative refinement}: Βελτιώνετε τα prompts
+    \item \textbf{Code understanding}: Καταλαβαίνετε τον κώδικα
+    \item \textbf{Quality control}: Πάντα επαληθεύετε
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Γιατί Google Gemini για Business Analytics;}
+\textbf{Πλεονεκτήματα}:
+\begin{itemize}
+    \item Εξειδίκευση σε Python data analysis (pandas, plotly, streamlit)
+    \item Κατανόηση business context
+    \item Δωρεάν API access
+    \item Ενσωμάτωση με VS Code
+    \item Multimodal capabilities
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Use Cases}:
+\begin{itemize}
+    \item Data exploration και cleaning
+    \item Visualization από φυσική γλώσσα
+    \item Debugging και optimization
+    \item Documentation
+\end{itemize}
+\end{frame}
+
+\begin{frame}{AI-Assisted vs Traditional Coding}
+\begin{table}
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Παραδοσιακός} & \textbf{AI-Assisted} \\
+\midrule
+Google → Stack Overflow & Περιγραφή → AI generates \\
+30+ λεπτά boilerplate & 2-3 λεπτά με AI \\
+Manual documentation & Auto-generated docs \\
+Trial \& error debugging & AI-suggested fixes \\
+Αργή εκμάθηση & Instant examples \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+\textbf{Προσοχή}: Το AI δεν αντικαθιστά την κατανόηση - την επιταχύνει!
+\end{frame}
+
+\section{Ηθική και Best Practices}
+
+\begin{frame}{Τι πρέπει να κάνετε}
+\textbf{✅ DO}:
+\begin{itemize}
+    \item Καταλαβαίνετε κάθε γραμμή κώδικα
+    \item Δοκιμάζετε τον AI-generated κώδικα
+    \item Αναφέρετε τη χρήση AI
+    \item Χρησιμοποιείτε AI για μάθηση
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{❌ DON'T}:
+\begin{itemize}
+    \item Copy-paste χωρίς κατανόηση
+    \item Εκτέλεση κώδικα χωρίς review
+    \item Εμπιστοσύνη χωρίς validation
+    \item Κοινοποίηση sensitive data
+\end{itemize}
+\end{frame}
+
+\section{Lab Setup}
+
+\begin{frame}[fragile]{Εγκατάσταση Google Gemini CLI}
+\begin{lstlisting}[language=bash]
+# Installation with pip
+pip install google-generativeai
+
+# Or with uv (recommended)
+uv pip install google-generativeai
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{API Key Setup}
+\textbf{Βήματα}:
+\begin{enumerate}
+    \item Επισκεφθείτε: \url{https://makersuite.google.com/app/apikey}
+    \item Δημιουργήστε νέο API key
+    \item Προσθέστε στο \texttt{.env} file:
+\end{enumerate}
+
+\begin{lstlisting}[language=bash]
+# .env (DO NOT commit!)
+GOOGLE_API_KEY=your_api_key_here
+\end{lstlisting}
+
+\begin{lstlisting}[language=bash]
+# Add to .gitignore
+echo ".env" >> .gitignore
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{VS Code Extensions}
+\textbf{Εγκαταστήστε}:
+\begin{enumerate}
+    \item \textbf{Google Gemini} (επίσημο extension)
+    \item \textbf{Continue} (AI coding assistant)
+    \item \textbf{Python} (ήδη εγκατεστημένο)
+\end{enumerate}
+
+\vspace{0.5cm}
+\textbf{Ρύθμιση}:
+\begin{enumerate}
+    \item Πατήστε \texttt{Ctrl+Shift+P}
+    \item Πληκτρολογήστε: "Continue: Add API Key"
+    \item Επιλέξτε "Google Gemini"
+    \item Εισάγετε το API key
+\end{enumerate}
+\end{frame}
+
+\section{Hands-On Exercise 1: Data Exploration}
+
+\begin{frame}[fragile]{Παραδοσιακός Τρόπος (10+ λεπτά)}
+\begin{lstlisting}
+import pandas as pd
+
+# Load
+df = pd.read_csv('online_retail.csv')
+
+# Manual exploration
+print(df.head())
+print(df.info())
+print(df.describe())
+# ... και πολλά άλλα
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Vibe Coding με Gemini (2-3 λεπτά)}
+\textbf{Prompt στο VS Code}:
+\begin{verbatim}
+Create a comprehensive data exploration function for the
+Online Retail dataset. Include: missing values analysis,
+data types, statistical summary, and identify potential
+data quality issues. Return a structured report.
+\end{verbatim}
+
+\vspace{0.5cm}
+\textbf{Αποτέλεσμα}: AI generates comprehensive exploration code!
+\end{frame}
+
+\begin{frame}[fragile]{AI-Generated Code Example (1/2)}
+\begin{lstlisting}
+import pandas as pd
+import numpy as np
+
+def explore_retail_data(file_path):
+    """
+    Comprehensive data exploration for Online Retail dataset
+
+    Args:
+        file_path (str): Path to CSV file
+
+    Returns:
+        dict: Structured exploration report
+    """
+    df = pd.read_csv(file_path)
+
+    report = {
+        'basic_info': {
+            'rows': len(df),
+            'columns': len(df.columns),
+            'memory_usage': df.memory_usage(deep=True).sum() / 1024**2
+        },
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{AI-Generated Code Example (2/2)}
+\begin{lstlisting}
+        'missing_values': {
+            col: {
+                'count': df[col].isna().sum(),
+                'percentage': (df[col].isna().sum() / len(df)) * 100
+            }
+            for col in df.columns if df[col].isna().any()
+        },
+        'quality_issues': []
+    }
+
+    # Identify quality issues
+    if 'Quantity' in df.columns and (df['Quantity'] < 0).any():
+        report['quality_issues'].append('Negative quantities detected')
+
+    return report
+\end{lstlisting}
+
+\textbf{Εργασία}: Εκτελέστε, επαληθεύστε, προσθέστε 2 ακόμα checks
+\end{frame}
+
+\section{Hands-On Exercise 2: Visualization}
+
+\begin{frame}[fragile]{Visualization με Φυσική Γλώσσα}
+\textbf{Prompt}:
+\begin{verbatim}
+Create an interactive Plotly chart showing monthly sales
+trends for the Online Retail dataset. Include:
+- Total revenue per month
+- Number of orders per month
+- Average order value
+Use a professional color scheme and add hover tooltips.
+\end{verbatim}
+
+\vspace{0.5cm}
+\textbf{Αναμενόμενο αποτέλεσμα}: Πλήρης Python κώδικας με plotly!
+
+\vspace{0.5cm}
+\textbf{Challenge}: Βελτιώστε το prompt για:
+\begin{itemize}
+    \item Filtering κατά χώρα
+    \item Comparison με previous year
+    \item Seasonal patterns
+\end{itemize}
+\end{frame}
+
+\section{Hands-On Exercise 3: Code Refactoring}
+
+\begin{frame}[fragile]{Βρώμικος Κώδικας}
+\begin{lstlisting}
+# Bad code - long, no functions, hard to read
+import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('data.csv')
+df['InvoiceDate'] = pd.to_datetime(df['InvoiceDate'])
+df['Revenue'] = df['Quantity'] * df['UnitPrice']
+df = df[df['Quantity'] > 0]
+df = df[df['UnitPrice'] > 0]
+monthly = df.groupby(pd.Grouper(key='InvoiceDate', freq='M'))['Revenue'].sum().reset_index()
+fig = px.line(monthly, x='InvoiceDate', y='Revenue')
+fig.show()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Prompt για Gemini}
+\begin{verbatim}
+Refactor this code following best practices:
+1. Create modular functions
+2. Add type hints
+3. Add comprehensive docstrings
+4. Add error handling
+5. Make it reusable for different datasets
+
+[paste the bad code]
+\end{verbatim}
+
+\vspace{0.5cm}
+\textbf{Εργασία}:
+\begin{enumerate}
+    \item Συγκρίνετε before/after
+    \item Δοκιμάστε το refactored code
+    \item Εξηγήστε τι βελτιώθηκε
+\end{enumerate}
+\end{frame}
+
+\section{Ασκήσεις για το Σπίτι}
+
+\begin{frame}{Άσκηση 1: Smart Data Cleaning}
+Χρησιμοποιήστε Gemini για comprehensive data cleaning pipeline:
+\begin{itemize}
+    \item Χειρίζεται missing values
+    \item Αφαιρεί outliers
+    \item Διορθώνει data types
+    \item Δημιουργεί νέες features
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Άσκηση 2: Documentation Generator}
+Πάρτε κώδικα από Week 10 και χρησιμοποιήστε Gemini για:
+\begin{itemize}
+    \item Docstrings σε όλες τις functions
+    \item README.md με usage examples
+    \item Inline comments
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Άσκηση 3: Prompt Engineering Practice}
+Δημιουργήστε 5 διαφορετικά prompts για την ίδια εργασία και συγκρίνετε:
+\begin{itemize}
+    \item Ποιότητα κώδικα
+    \item Completeness
+    \item Performance
+    \item Readability
+\end{itemize}
+
+\vspace{0.5cm}
+Τεκμηριώστε τι κάνει ένα prompt αποτελεσματικό.
+\end{frame}
+
+\section{Πόροι}
+
+\begin{frame}{Πηγές \& Περαιτέρω Μελέτη}
+\textbf{Επίσημη Τεκμηρίωση}:
+\begin{itemize}
+    \item Google Gemini API: \url{https://ai.google.dev/docs}
+    \item Gemini for VS Code
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Tutorials}:
+\begin{itemize}
+    \item Prompt Engineering Guide: \url{https://www.promptingguide.ai/}
+    \item AI-Assisted Coding Best Practices
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Εργαλεία}:
+\begin{itemize}
+    \item Continue.dev: \url{https://continue.dev/docs}
+    \item Google AI Studio: \url{https://makersuite.google.com/}
+\end{itemize}
+\end{frame}
+
+\section{Tips για Επιτυχία}
+
+\begin{frame}{Tips για Επιτυχία}
+\begin{enumerate}
+    \item \textbf{Start Small}: Ξεκινήστε με απλά prompts
+    \item \textbf{Be Specific}: Όσο πιο συγκεκριμένο, τόσο καλύτερο
+    \item \textbf{Iterate}: Μη περιμένετε τέλειο κώδικα με το πρώτο prompt
+    \item \textbf{Verify Always}: Πάντα ελέγχετε τον AI-generated κώδικα
+    \item \textbf{Learn from AI}: Χρησιμοποιήστε τα examples για να μάθετε
+\end{enumerate}
+\end{frame}
+
+\section{Επόμενη Εβδομάδα}
+
+\begin{frame}{Εβδομάδα 13: Προηγμένες Τεχνικές}
+Θα μάθουμε:
+\begin{itemize}
+    \item Multi-step workflows
+    \item Debugging με AI
+    \item Performance optimization
+    \item Ενσωμάτωση στο analytics pipeline
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{To-Do}:
+\begin{enumerate}
+    \item Complete τις ασκήσεις
+    \item Practice prompt engineering
+    \item Εξερευνήστε το Gemini API
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\centering
+\Huge Καλή Επιτυχία!
+
+\vspace{1cm}
+\normalsize
+Για ερωτήσεις: eClass Forum ή hagyropoulos@unipi.gr
+
+\vspace{0.5cm}
+\textbf{Σημείωση}: Όλα τα API keys πρέπει να παραμείνουν ιδιωτικά!
+\end{frame}
+
+\end{document}

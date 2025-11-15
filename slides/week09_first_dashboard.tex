@@ -1,0 +1,752 @@
+\documentclass[xcolor=dvipsnames]{beamer}
+\usetheme{Berlin}
+\usecolortheme{default}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Code listing style
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b
+}
+
+% Title page
+\title{Εβδομάδα 9: Το Πρώτο σας Analytics Dashboard με Streamlit}
+\subtitle{Business Analytics - Python Course}
+\author{Prof. Charalampos Agiropoulos}
+\institute{University of Piraeus}
+\date{Academic Year 2025-26}
+
+\begin{document}
+
+% ============================================
+% TITLE SLIDE
+% ============================================
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ============================================
+% TABLE OF CONTENTS
+% ============================================
+\begin{frame}{Περιεχόμενα}
+\tableofcontents
+\end{frame}
+
+% ============================================
+% SECTION 1: LEARNING OBJECTIVES
+% ============================================
+\section{Μαθησιακοί Στόχοι}
+
+\begin{frame}{Μαθησιακοί Στόχοι}
+Μετά το τέλος αυτού του μαθήματος, θα μπορείτε να:
+\begin{itemize}
+    \item Δημιουργείτε διαδραστικά web dashboards με Streamlit
+    \item Συνδυάζετε Plotly charts σε μια unified εφαρμογή
+    \item Προσθέτετε filters, widgets, και user interactions
+    \item Δημιουργείτε layout με columns και containers
+    \item Deploy το dashboard σας (local ή cloud)
+\end{itemize}
+\end{frame}
+
+% ============================================
+% SECTION 2: INTRODUCTION
+% ============================================
+\section{Τι είναι το Streamlit;}
+
+\begin{frame}{Ορισμός}
+\textbf{Streamlit} είναι ένα Python framework για δημιουργία \textbf{web applications} με \textbf{zero HTML/CSS/JavaScript}.
+
+\vspace{0.5cm}
+\textbf{Best for}: Business Analysts που θέλουν custom dashboards χωρίς web development!
+\end{frame}
+
+\begin{frame}{Γιατί Streamlit;}
+\begin{table}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Feature} & \textbf{Streamlit} & \textbf{Dash} & \textbf{Flask} & \textbf{Tableau} \\
+\midrule
+Coding & Python only & Python & Python+HTML & No code \\
+Learning Curve & Easy & Medium & Hard & Easy \\
+Customization & Medium & High & Very High & Low \\
+Deployment & Easy & Medium & Hard & Easy \\
+Cost & Free & Free & Free & \$\$\$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+% ============================================
+% SECTION 3: INSTALLATION
+% ============================================
+\section{Installation \& First App}
+
+\begin{frame}[fragile]{Installation}
+\begin{lstlisting}[language=bash]
+uv pip install streamlit pandas plotly openpyxl
+\end{lstlisting}
+
+\vspace{0.5cm}
+\textbf{Verification}:
+\begin{lstlisting}[language=bash]
+streamlit --version
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Πρώτο Streamlit App}
+\textbf{Βήμα 1}: Δημιουργήστε file \texttt{app.py}:
+\begin{lstlisting}
+import streamlit as st
+
+st.title("Hello, Streamlit! ")
+st.write("This is my first dashboard")
+
+# Add a slider
+age = st.slider("How old are you?", 0, 100, 25)
+st.write(f"You are {age} years old")
+
+# Add a button
+if st.button("Click me!"):
+    st.balloons()  # Celebration animation!
+\end{lstlisting}
+
+\textbf{Βήμα 2}: Τρέξτε το app:
+\begin{lstlisting}[language=bash]
+streamlit run app.py
+\end{lstlisting}
+
+\textbf{Result}: Browser ανοίγει αυτόματα στο \texttt{http://localhost:8501}!
+\end{frame}
+
+% ============================================
+% SECTION 4: STREAMLIT BASICS
+% ============================================
+\section{Streamlit Basics: Widgets \& Layout}
+
+\begin{frame}[fragile]{Text Elements}
+\begin{lstlisting}
+import streamlit as st
+
+# Title (H1)
+st.title("Sales Dashboard")
+
+# Header (H2)
+st.header("Overview")
+
+# Subheader (H3)
+st.subheader("KPIs")
+
+# Plain text
+st.write("This is regular text")
+
+# Markdown
+st.markdown("**Bold** and *Italic* text")
+
+# Code
+st.code("print('Hello')", language='python')
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Data Display}
+\begin{lstlisting}
+import streamlit as st
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Display DataFrame (interactive table)
+st.dataframe(df.head(10))
+
+# Metrics (KPI cards)
+col1, col2, col3 = st.columns(3)
+col1.metric("Total Sales", "$2.3M", "+12%")
+col2.metric("Total Profit", "$286K", "+8%")
+col3.metric("Orders", "9,994", "+5%")
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Input Widgets (1/2)}
+\begin{lstlisting}
+import streamlit as st
+
+# Text input
+name = st.text_input("Enter your name", "John Doe")
+
+# Number input
+age = st.number_input("Enter age",
+                      min_value=0,
+                      max_value=100,
+                      value=25)
+
+# Slider
+rating = st.slider("Rate this product", 1, 5, 3)
+
+# Select box (dropdown)
+category = st.selectbox("Select category",
+    ["Furniture", "Technology", "Office Supplies"])
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Input Widgets (2/2)}
+\begin{lstlisting}
+# Multi-select
+regions = st.multiselect("Select regions",
+    ["East", "West", "Central", "South"],
+    default=["East", "West"])
+
+# Checkbox
+show_data = st.checkbox("Show raw data")
+if show_data:
+    st.write("Here is the data...")
+
+# Radio buttons
+chart_type = st.radio("Chart type", ["Bar", "Line", "Pie"])
+
+# Date input
+start_date = st.date_input("Start date")
+
+# File uploader
+uploaded_file = st.file_uploader("Upload Excel file",
+                                  type=['xlsx', 'csv'])
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Layout: Columns \& Containers}
+\begin{lstlisting}
+import streamlit as st
+
+# === Columns ===
+col1, col2, col3 = st.columns(3)
+with col1:
+    st.header("Column 1")
+    st.write("Content 1")
+
+# === Expander (collapsible section) ===
+with st.expander("Click to expand"):
+    st.write("Hidden content here")
+
+# === Sidebar ===
+st.sidebar.title("Filters")
+category_filter = st.sidebar.selectbox("Category",
+                                       ["All", "Furniture"])
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 5: HANDS-ON LAB
+% ============================================
+\section{Hands-On Lab: Sales Performance Dashboard}
+
+\begin{frame}[fragile]{Complete Dashboard Code (1/5)}
+\textbf{Create \texttt{sales\_dashboard.py}}:
+\begin{lstlisting}
+import streamlit as st
+import pandas as pd
+import plotly.express as px
+
+# === PAGE CONFIG ===
+st.set_page_config(
+    page_title="Sales Dashboard",
+    page_icon="",
+    layout="wide"
+)
+
+# === LOAD DATA ===
+@st.cache_data  # Cache for fast loading
+def load_data():
+    df = pd.read_excel('Sample-Superstore.xlsx')
+    df['Order Date'] = pd.to_datetime(df['Order Date'])
+    df['Year'] = df['Order Date'].dt.year
+    df['Month'] = df['Order Date'].dt.to_period('M').astype(str)
+    return df
+
+df = load_data()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Complete Dashboard Code (2/5)}
+\begin{lstlisting}
+# === SIDEBAR FILTERS ===
+st.sidebar.header("Filters")
+
+# Year filter
+years = ['All'] + sorted(df['Year'].unique().tolist())
+selected_year = st.sidebar.selectbox("Select Year", years)
+
+# Category filter
+categories = ['All'] + sorted(df['Category'].unique().tolist())
+selected_category = st.sidebar.selectbox("Select Category",
+                                         categories)
+
+# Region filter
+regions = st.sidebar.multiselect("Select Regions",
+                                  options=df['Region'].unique(),
+                                  default=df['Region'].unique())
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Complete Dashboard Code (3/5)}
+\begin{lstlisting}
+# === FILTER DATA ===
+filtered_df = df.copy()
+
+if selected_year != 'All':
+    filtered_df = filtered_df[
+        filtered_df['Year'] == selected_year
+    ]
+
+if selected_category != 'All':
+    filtered_df = filtered_df[
+        filtered_df['Category'] == selected_category
+    ]
+
+if regions:
+    filtered_df = filtered_df[
+        filtered_df['Region'].isin(regions)
+    ]
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Complete Dashboard Code (4/5)}
+\begin{lstlisting}
+# === TITLE ===
+st.title(" Sales Performance Dashboard")
+st.markdown("---")
+
+# === KPIs ===
+total_sales = filtered_df['Sales'].sum()
+total_profit = filtered_df['Profit'].sum()
+total_orders = len(filtered_df)
+profit_margin = (total_profit / total_sales * 100) \
+                if total_sales > 0 else 0
+
+col1, col2, col3, col4 = st.columns(4)
+col1.metric(" Total Sales", f"${total_sales:,.0f}")
+col2.metric(" Total Profit", f"${total_profit:,.0f}")
+col3.metric(" Orders", f"{total_orders:,}")
+col4.metric(" Profit Margin", f"{profit_margin:.1f}%")
+
+st.markdown("---")
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Complete Dashboard Code (5/5)}
+\begin{lstlisting}
+# === CHARTS ===
+col1, col2 = st.columns(2)
+
+with col1:
+    st.subheader("Sales by Category")
+    category_sales = filtered_df.groupby('Category')['Sales'].sum().reset_index()
+    fig1 = px.bar(category_sales, x='Category', y='Sales',
+                  text='Sales', color='Category')
+    fig1.update_traces(texttemplate='$%{text:.2s}',
+                       textposition='outside')
+    st.plotly_chart(fig1, use_container_width=True)
+
+with col2:
+    st.subheader("Sales by Region")
+    region_sales = filtered_df.groupby('Region')['Sales'].sum().reset_index()
+    fig2 = px.pie(region_sales, values='Sales',
+                  names='Region', hole=0.4)
+    st.plotly_chart(fig2, use_container_width=True)
+
+# === DATA TABLE ===
+with st.expander(" View Raw Data"):
+    st.dataframe(filtered_df, use_container_width=True)
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 6: ADVANCED FEATURES
+% ============================================
+\section{Advanced Features}
+
+\begin{frame}[fragile]{Caching (@st.cache\_data)}
+\textbf{Πρόβλημα}: Κάθε φορά που αλλάζετε ένα filter, το app φορτώνει ξανά τα δεδομένα.
+
+\vspace{0.5cm}
+\textbf{Λύση}: Caching!
+\begin{lstlisting}
+@st.cache_data  # Loads only once!
+def load_data():
+    df = pd.read_excel('Sample-Superstore.xlsx')
+    return df
+
+df = load_data()  # Instant on subsequent runs
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Session State (Persistent Variables)}
+\begin{lstlisting}
+import streamlit as st
+
+# Initialize session state
+if 'counter' not in st.session_state:
+    st.session_state.counter = 0
+
+# Increment button
+if st.button("Increment"):
+    st.session_state.counter += 1
+
+st.write(f"Counter: {st.session_state.counter}")
+\end{lstlisting}
+
+\textbf{Use case}: Persist user selections across pages
+\end{frame}
+
+\begin{frame}[fragile]{Progress Bar \& Spinner}
+\begin{lstlisting}
+import streamlit as st
+import time
+
+# Progress bar
+progress_bar = st.progress(0)
+for i in range(100):
+    time.sleep(0.01)
+    progress_bar.progress(i + 1)
+
+# Spinner
+with st.spinner("Loading data..."):
+    time.sleep(2)
+st.success("Done!")
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Download Button (1/2)}
+\begin{lstlisting}
+import streamlit as st
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Download CSV
+csv = df.to_csv(index=False).encode('utf-8')
+st.download_button(
+    label="Download data as CSV",
+    data=csv,
+    file_name='sales_data.csv',
+    mime='text/csv'
+)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Download Button (2/2)}
+\begin{lstlisting}
+# Download Excel
+from io import BytesIO
+buffer = BytesIO()
+with pd.ExcelWriter(buffer, engine='openpyxl') as writer:
+    df.to_excel(writer, index=False)
+
+st.download_button(
+    label="Download data as Excel",
+    data=buffer.getvalue(),
+    file_name='sales_data.xlsx',
+    mime='application/vnd.ms-excel'
+)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Multiple Pages (1/2)}
+\textbf{Structure}:
+\begin{verbatim}
+my_dashboard/
+├── app.py                 # Main page
+├── pages/
+│   ├── 1_Overview.py
+│   ├── 2_Analysis.py
+│   └── 3_Settings.py
+└── Sample-Superstore.xlsx
+\end{verbatim}
+
+\textbf{app.py}:
+\begin{lstlisting}
+import streamlit as st
+
+st.set_page_config(page_title="Multi-Page App",
+                   layout="wide")
+st.title(" Home Page")
+st.write("Welcome to the dashboard!")
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Multiple Pages (2/2)}
+\textbf{pages/1\_Overview.py}:
+\begin{lstlisting}
+import streamlit as st
+st.title(" Overview")
+# Charts here...
+\end{lstlisting}
+
+\vspace{0.5cm}
+\textbf{Run}:
+\begin{lstlisting}[language=bash]
+streamlit run app.py
+\end{lstlisting}
+
+Sidebar θα έχει αυτόματα navigation για όλες τις σελίδες!
+\end{frame}
+
+% ============================================
+% SECTION 7: DEPLOYMENT
+% ============================================
+\section{Deployment Options}
+
+\begin{frame}[fragile]{Option 1: Local (για testing)}
+\begin{lstlisting}[language=bash]
+streamlit run app.py
+\end{lstlisting}
+Opens at \texttt{http://localhost:8501}
+\end{frame}
+
+\begin{frame}[fragile]{Option 2: Network (για teammates)}
+\begin{lstlisting}[language=bash]
+streamlit run app.py --server.address 0.0.0.0 --server.port 8501
+\end{lstlisting}
+Teammates μπορούν να δουν στο \texttt{http://YOUR\_IP:8501}
+\end{frame}
+
+\begin{frame}[fragile]{Option 3: Streamlit Community Cloud (FREE!)}
+\textbf{Βήματα}:
+\begin{enumerate}
+    \item Ανεβάστε το code στο GitHub
+    \item Πηγαίνετε στο \url{https://share.streamlit.io}
+    \item Click "New app" → Connect GitHub repo → Deploy!
+\end{enumerate}
+
+\vspace{0.3cm}
+\textbf{Result}: Public URL (π.χ. \texttt{yourname-sales-dashboard.streamlit.app})
+
+\vspace{0.3cm}
+\textbf{Requirements}: Δημιουργήστε \texttt{requirements.txt}:
+\begin{lstlisting}
+streamlit
+pandas
+plotly
+openpyxl
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 8: BEST PRACTICES
+% ============================================
+\section{Best Practices}
+
+\begin{frame}{Best Practices}
+\textbf{✅ DO}:
+\begin{enumerate}
+    \item \textbf{Use st.cache\_data}: Για γρήγορο loading
+    \item \textbf{Clear layout}: Use columns, expanders, markdown separators
+    \item \textbf{Responsive}: Test σε διαφορετικά screen sizes
+    \item \textbf{Informative labels}: "Total Sales (\$M)" > "Sales"
+    \item \textbf{Loading indicators}: Use \texttt{st.spinner} για slow operations
+\end{enumerate}
+
+\vspace{0.5cm}
+\textbf{❌ DON'T}:
+\begin{enumerate}
+    \item \textbf{Too many filters}: Κρατήστε το simple
+    \item \textbf{Cluttered layout}: White space is good!
+    \item \textbf{No caching}: App θα είναι αργό
+    \item \textbf{Hardcoded paths}: Use relative paths
+\end{enumerate}
+\end{frame}
+
+% ============================================
+% SECTION 9: TROUBLESHOOTING
+% ============================================
+\section{Troubleshooting}
+
+\begin{frame}[fragile]{Common Issues}
+\textbf{Issue 1: "streamlit: command not found"}
+\begin{lstlisting}[language=bash]
+# Solution:
+uv pip install streamlit
+# Or:
+python -m streamlit run app.py
+\end{lstlisting}
+
+\vspace{0.3cm}
+\textbf{Issue 2: Port 8501 already in use}
+\begin{lstlisting}[language=bash]
+# Solution: Use different port
+streamlit run app.py --server.port 8502
+\end{lstlisting}
+
+\vspace{0.3cm}
+\textbf{Issue 3: Changes δεν εμφανίζονται}
+\begin{itemize}
+    \item Click "Rerun" στο app
+    \item Ή: Always rerun → Settings → "Rerun on save"
+\end{itemize}
+\end{frame}
+
+% ============================================
+% SECTION 10: ASSIGNMENT
+% ============================================
+\section{Πρακτική Εργασία}
+
+\begin{frame}{Assignment: "Executive Sales Dashboard"}
+\textbf{Στόχος}: Δημιουργήστε ένα professional dashboard που μπορείτε να προσθέσετε στο portfolio σας.
+
+\vspace{0.3cm}
+\textbf{Requirements}:
+\begin{enumerate}
+    \item \textbf{Page config}: Custom title, icon, wide layout
+    \item \textbf{Sidebar filters}: Year, Category, Date range
+    \item \textbf{KPIs row}: 4 metrics
+    \item \textbf{Charts} (minimum 4): Sales by Category, Region, Monthly trend, Top 10 Products
+    \item \textbf{Interactivity}: Όλα τα charts update όταν αλλάζουν τα filters
+    \item \textbf{Data export}: Download button για filtered data
+    \item \textbf{Professional styling}: Titles, markdown, layout
+\end{enumerate}
+
+\vspace{0.3cm}
+\textbf{Bonus} (+10\%):
+\begin{itemize}
+    \item Multiple pages (Overview, Details, Insights)
+    \item Custom theme (dark mode)
+\end{itemize}
+\end{frame}
+
+% ============================================
+% SECTION 11: COMPARISON
+% ============================================
+\section{Streamlit vs Other Tools}
+
+\begin{frame}{Build a Sales Dashboard}
+\begin{table}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Tool} & \textbf{Time} & \textbf{Custom} & \textbf{Deploy} & \textbf{Cost} \\
+\midrule
+Streamlit & 2 hours & High & Easy & \$0 \\
+Tableau & 1 hour & Medium & Easy & \$70/mo \\
+Power BI & 1.5 hours & Medium & Medium & \$10-\$20/mo \\
+Flask + JS & 2-3 days & Very High & Hard & \$0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+\textbf{Winner}: Streamlit για Business Analysts που θέλουν custom solutions γρήγορα!
+\end{frame}
+
+% ============================================
+% SECTION 12: SELF-ASSESSMENT
+% ============================================
+\section{Ασκήσεις Αυτο-Αξιολόγησης}
+
+\begin{frame}{Ασκήσεις Αυτο-Αξιολόγησης}
+\textbf{Level 1: Basic}
+\begin{enumerate}
+    \item Δημιουργήστε Streamlit app που εμφανίζει "Hello World" και ένα slider
+    \item Προσθέστε sidebar με 2 filters (category, region)
+    \item Εμφανίστε DataFrame με τα filtered δεδομένα
+\end{enumerate}
+
+\vspace{0.3cm}
+\textbf{Level 2: Intermediate}
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item Προσθέστε 3 KPI metrics (Sales, Profit, Orders)
+    \item Δημιουργήστε 2 charts (bar + line) που update με τα filters
+    \item Προσθέστε download button για CSV export
+\end{enumerate}
+
+\vspace{0.3cm}
+\textbf{Level 3: Advanced}
+\begin{enumerate}
+    \setcounter{enumi}{6}
+    \item Δημιουργήστε multi-page app (3 pages)
+    \item Προσθέστε custom theme (dark mode)
+    \item Deploy στο Streamlit Cloud
+\end{enumerate}
+\end{frame}
+
+% ============================================
+% SECTION 13: RESOURCES
+% ============================================
+\section{Πηγές \& Περαιτέρω Μελέτη}
+
+\begin{frame}{Πηγές \& Περαιτέρω Μελέτη}
+\textbf{Documentation}:
+\begin{itemize}
+    \item Streamlit Docs: \url{https://docs.streamlit.io}
+    \item Streamlit Cheat Sheet
+    \item Streamlit Gallery: \url{https://streamlit.io/gallery}
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Tutorials}:
+\begin{itemize}
+    \item "Build a Data Science Web App" - Streamlit (YouTube)
+    \item "Streamlit for Data Science" - DataCamp
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Community}:
+\begin{itemize}
+    \item Streamlit Forum: \url{https://discuss.streamlit.io}
+    \item Streamlit GitHub: \url{https://github.com/streamlit/streamlit}
+\end{itemize}
+\end{frame}
+
+% ============================================
+% SECTION 14: NEXT WEEK
+% ============================================
+\section{Προετοιμασία για την Επόμενη Εβδομάδα}
+
+\begin{frame}{Εβδομάδα 10: Προηγμένα Dashboards}
+Θα μάθουμε:
+\begin{itemize}
+    \item Multi-page dashboards (Overview, Details, Insights)
+    \item Advanced filters που αλληλεπιδρούν
+    \item Drill-down functionality
+    \item Executive-level reporting
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{To-Do}:
+\begin{enumerate}
+    \item Ολοκληρώστε το portfolio dashboard
+    \item Deploy στο Streamlit Cloud
+    \item Εξασκηθείτε με layouts και widgets
+\end{enumerate}
+\end{frame}
+
+% ============================================
+% FINAL SLIDE
+% ============================================
+\begin{frame}
+\centering
+\Huge Καλή Επιτυχία!
+
+\vspace{1cm}
+\normalsize
+Για ερωτήσεις: eClass Forum ή hagyropoulos@unipi.gr
+\end{frame}
+
+\end{document}

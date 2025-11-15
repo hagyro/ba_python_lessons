@@ -1,0 +1,908 @@
+\documentclass[xcolor=dvipsnames]{beamer}
+\usetheme{Berlin}
+\usecolortheme{default}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Code listing style
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b
+}
+
+% Title page
+\title{Εβδομάδα 8: Διαδραστικά Γραφήματα με Plotly}
+\subtitle{Business Analytics - Python Course}
+\author{Prof. Charalampos Agiropoulos}
+\institute{University of Piraeus}
+\date{Academic Year 2025-26}
+
+\begin{document}
+
+% ============================================
+% TITLE SLIDE
+% ============================================
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ============================================
+% TABLE OF CONTENTS
+% ============================================
+\begin{frame}{Περιεχόμενα}
+\tableofcontents
+\end{frame}
+
+% ============================================
+% SECTION 1: LEARNING OBJECTIVES
+% ============================================
+\section{Μαθησιακοί Στόχοι}
+
+\begin{frame}{Μαθησιακοί Στόχοι}
+Μετά το τέλος αυτού του μαθήματος, θα μπορείτε να:
+\begin{itemize}
+    \item Δημιουργείτε διαδραστικά charts με Plotly
+    \item Προσθέτετε hover effects, zoom, filters
+    \item Συγκρίνετε Plotly με Excel και Matplotlib charts
+    \item Εξάγετε charts ως HTML για presentations
+    \item Δημιουργείτε professional-looking visualizations
+\end{itemize}
+\end{frame}
+
+% ============================================
+% SECTION 2: INTRODUCTION
+% ============================================
+\section{Εισαγωγή στο Plotly}
+
+\begin{frame}{Τι είναι το Plotly;}
+\textbf{Plotly} είναι ένα Python library για δημιουργία \textbf{διαδραστικών} γραφημάτων που "ζωντανεύουν" με:
+\begin{itemize}
+    \item \textbf{Hover effects}: Εμφάνιση τιμών όταν περνάτε το ποντίκι
+    \item \textbf{Zoom}: Μεγέθυνση συγκεκριμένων περιοχών
+    \item \textbf{Pan}: Μετακίνηση στο γράφημα
+    \item \textbf{Click interactions}: Filters, selections
+    \item \textbf{Animations}: Animated charts (π.χ. χρονοσειρές)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Γιατί Plotly αντί για Excel/Matplotlib;}
+\begin{table}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Feature} & \textbf{Excel} & \textbf{Matplotlib} & \textbf{Plotly} \\
+\midrule
+Interactive & Όχι & Όχι & ✅ Ναι \\
+Hover info & Περιορισμένο & Όχι & ✅ Ναι \\
+Zoom/Pan & Περιορισμένο & Όχι & ✅ Ναι \\
+Export HTML & Όχι & Όχι & ✅ Ναι \\
+Professional look & Μέτριο & Μέτριο & ✅ Excellent \\
+Learning curve & Easy & Medium & Medium \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+\textbf{Bottom line}: Plotly charts είναι \textbf{presentation-ready} και εντυπωσιάζουν stakeholders!
+\end{frame}
+
+% ============================================
+% SECTION 3: INSTALLATION
+% ============================================
+\section{Installation \& Setup}
+
+\begin{frame}[fragile]{Installation}
+\begin{lstlisting}[language=bash]
+uv pip install plotly pandas openpyxl kaleido
+\end{lstlisting}
+
+\vspace{0.3cm}
+\textbf{Libraries}:
+\begin{itemize}
+    \item \texttt{plotly}: Το κύριο library
+    \item \texttt{pandas}: Για data manipulation
+    \item \texttt{openpyxl}: Για φόρτωση Excel files
+    \item \texttt{kaleido}: Για export σε PNG/PDF (optional)
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Verification}:
+\begin{lstlisting}
+import plotly.express as px
+import plotly.graph_objects as go
+import pandas as pd
+
+print(f"Plotly version: {px.__version__}")
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 4: PLOTLY APIs
+% ============================================
+\section{Plotly Express vs Graph Objects}
+
+\begin{frame}[fragile]{Plotly Express (High-level, εύκολο)}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+# Load data
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# One line chart with 1 line!
+fig = px.bar(df.groupby('Category')['Sales'].sum().reset_index(),
+             x='Category', y='Sales',
+             title='Sales by Category')
+fig.show()
+\end{lstlisting}
+
+\vspace{0.3cm}
+\textbf{Use case}: Γρήγορα charts με λίγες γραμμές κώδικα
+\end{frame}
+
+\begin{frame}[fragile]{Graph Objects (Low-level, προηγμένο)}
+\begin{lstlisting}
+import plotly.graph_objects as go
+
+# Manual control
+fig = go.Figure()
+fig.add_trace(go.Bar(x=['A', 'B', 'C'], y=[10, 20, 15]))
+fig.update_layout(title='Custom Chart')
+fig.show()
+\end{lstlisting}
+
+\vspace{0.3cm}
+\textbf{Use case}: Όταν θέλετε full control (custom styling, πολύπλοκα charts)
+
+\vspace{0.3cm}
+\textbf{Σύσταση}: Ξεκινήστε με \textbf{Plotly Express}, πηγαίνετε σε Graph Objects όταν χρειάζεται.
+\end{frame}
+
+% ============================================
+% SECTION 5: BASIC CHART TYPES
+% ============================================
+\section{Βασικά Chart Types}
+
+\begin{frame}[fragile]{Bar Chart (Ραβδόγραμμα)}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Sales by Category
+category_sales = df.groupby('Category')['Sales'].sum().reset_index()
+
+fig = px.bar(category_sales,
+             x='Category',
+             y='Sales',
+             title='Total Sales by Category',
+             color='Category',  # Different color per category
+             text='Sales')  # Show values on bars
+
+# Format: Currency
+fig.update_traces(texttemplate='$%{text:.2s}',
+                  textposition='outside')
+fig.update_layout(yaxis_title='Sales ($)', xaxis_title='')
+
+fig.show()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Line Chart (Γραμμικό Διάγραμμα)}
+\begin{lstlisting}
+import pandas as pd
+import plotly.express as px
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Preparation: Monthly Sales
+df['Order Date'] = pd.to_datetime(df['Order Date'])
+monthly_sales = df.groupby(
+    df['Order Date'].dt.to_period('M'))['Sales'].sum().reset_index()
+monthly_sales['Order Date'] = monthly_sales['Order Date'].astype(str)
+
+# Line chart
+fig = px.line(monthly_sales,
+              x='Order Date',
+              y='Sales',
+              title='Monthly Sales Trend (2014-2017)',
+              markers=True)  # Show data points
+
+fig.update_layout(
+    yaxis_title='Sales ($)',
+    xaxis_title='Month',
+    hovermode='x unified'
+)
+fig.show()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Pie Chart (Πίτα)}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Sales percentage by Category
+category_sales = df.groupby('Category')['Sales'].sum().reset_index()
+
+fig = px.pie(category_sales,
+             values='Sales',
+             names='Category',
+             title='Sales Distribution by Category',
+             hole=0.4)  # Donut chart (optional)
+
+# Show percentages
+fig.update_traces(textposition='inside',
+                  textinfo='percent+label')
+
+fig.show()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Scatter Plot (Διάγραμμα Διασποράς)}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Scatter: Sales vs Profit (colored by Category)
+fig = px.scatter(df,
+                 x='Sales',
+                 y='Profit',
+                 color='Category',
+                 size='Quantity',  # Bubble size = Quantity
+                 hover_data=['Product Name', 'Region'],
+                 title='Sales vs Profit Analysis',
+                 opacity=0.6)
+
+fig.update_layout(
+    xaxis_title='Sales ($)',
+    yaxis_title='Profit ($)'
+)
+fig.show()
+\end{lstlisting}
+
+\textbf{Use case}: Εντοπισμός outliers, correlations
+\end{frame}
+
+\begin{frame}[fragile]{Box Plot (Κουτόγραμμα)}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Profit distribution by Category
+fig = px.box(df,
+             x='Category',
+             y='Profit',
+             color='Category',
+             title='Profit Distribution by Category',
+             points='outliers')  # Show outliers
+
+fig.show()
+\end{lstlisting}
+
+\vspace{0.3cm}
+\textbf{Use case}: Εντοπισμός outliers, σύγκριση distributions
+\end{frame}
+
+\begin{frame}[fragile]{Heatmap (Θερμικός Χάρτης)}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Pivot: Sales by Region & Category
+pivot = df.pivot_table(values='Sales',
+                       index='Category',
+                       columns='Region',
+                       aggfunc='sum')
+
+fig = px.imshow(pivot,
+                labels=dict(x='Region', y='Category',
+                           color='Sales'),
+                title='Sales Heatmap: Category x Region',
+                text_auto='.2s',  # Show values
+                color_continuous_scale='Blues')
+
+fig.show()
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 6: ADVANCED FEATURES
+% ============================================
+\section{Προηγμένες Δυνατότητες}
+
+\begin{frame}[fragile]{Subplots (Πολλαπλά Charts σε Ένα) - 1/2}
+\begin{lstlisting}
+from plotly.subplots import make_subplots
+import plotly.graph_objects as go
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Create subplots (1 row, 2 columns)
+fig = make_subplots(rows=1, cols=2,
+                    subplot_titles=('Sales by Category',
+                                   'Profit by Category'))
+
+# Subplot 1: Sales
+category_sales = df.groupby('Category')['Sales'].sum()
+fig.add_trace(go.Bar(x=category_sales.index,
+                     y=category_sales.values,
+                     name='Sales'),
+              row=1, col=1)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Subplots (Πολλαπλά Charts σε Ένα) - 2/2}
+\begin{lstlisting}
+# Subplot 2: Profit
+category_profit = df.groupby('Category')['Profit'].sum()
+fig.add_trace(go.Bar(x=category_profit.index,
+                     y=category_profit.values,
+                     name='Profit',
+                     marker_color='orange'),
+              row=1, col=2)
+
+fig.update_layout(title_text='Category Analysis',
+                  showlegend=False)
+fig.show()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Animated Charts}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+df['Order Date'] = pd.to_datetime(df['Order Date'])
+df['Year'] = df['Order Date'].dt.year
+
+# Yearly sales by Category (animated)
+yearly_category = df.groupby(['Year', 'Category'])['Sales'].sum().reset_index()
+
+fig = px.bar(yearly_category,
+             x='Category',
+             y='Sales',
+             color='Category',
+             animation_frame='Year',  # Animate by Year
+             title='Sales by Category Over Time (2014-2017)',
+             range_y=[0, yearly_category['Sales'].max() * 1.1])
+
+fig.show()
+\end{lstlisting}
+
+\textbf{Output}: Animation που δείχνει πώς αλλάζουν οι πωλήσεις ανά χρόνο!
+\end{frame}
+
+\begin{frame}[fragile]{Dropdown Menus (Filters) - 1/2}
+\begin{lstlisting}
+import plotly.graph_objects as go
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Prepare data for each Category
+categories = df['Category'].unique()
+
+# Create traces for each category
+traces = []
+for category in categories:
+    category_df = df[df['Category'] == category]
+    monthly = category_df.groupby(
+        pd.to_datetime(category_df['Order Date']).dt.to_period('M')
+    )['Sales'].sum()
+    traces.append(go.Scatter(
+        x=monthly.index.astype(str),
+        y=monthly.values,
+        name=category,
+        visible=(category == categories[0])
+    ))
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Dropdown Menus (Filters) - 2/2}
+\begin{lstlisting}
+fig = go.Figure(data=traces)
+
+# Dropdown buttons
+buttons = []
+for i, category in enumerate(categories):
+    visibility = [j == i for j in range(len(categories))]
+    buttons.append(dict(
+        label=category,
+        method='update',
+        args=[{'visible': visibility},
+              {'title': f'Sales Trend: {category}'}]
+    ))
+
+fig.update_layout(
+    updatemenus=[dict(active=0, buttons=buttons,
+                      x=0.17, y=1.15)],
+    title='Sales Trend by Category (Select Category)'
+)
+fig.show()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Custom Hover Templates}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Scatter with custom hover
+fig = px.scatter(df,
+                 x='Sales',
+                 y='Profit',
+                 color='Category',
+                 hover_data={'Sales': ':$.2f',
+                            'Profit': ':$.2f',
+                            'Category': True})
+
+# Custom hover template
+fig.update_traces(
+    hovertemplate='<b>%{customdata[2]}</b><br>' +
+                  'Sales: %{x:$.2f}<br>' +
+                  'Profit: %{y:$.2f}<br>' +
+                  '<extra></extra>'  # Remove trace name
+)
+fig.show()
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 7: STYLING
+% ============================================
+\section{Styling \& Themes}
+
+\begin{frame}[fragile]{Color Palettes}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+category_sales = df.groupby('Category')['Sales'].sum().reset_index()
+
+# Builtin color palettes
+fig = px.bar(category_sales, x='Category', y='Sales',
+             color='Category',
+             color_discrete_sequence=px.colors.qualitative.Set2)
+
+fig.show()
+
+# Other palettes: Pastel, Bold, Dark24, Light24,
+#                 Plotly, D3, G10, T10
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Custom Themes}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+monthly_sales = df.groupby(
+    pd.to_datetime(df['Order Date']).dt.to_period('M')
+)['Sales'].sum().reset_index()
+
+fig = px.line(monthly_sales, x='Order Date', y='Sales')
+
+# Dark theme
+fig.update_layout(
+    template='plotly_dark',  # Themes: plotly, plotly_dark,
+                            # ggplot2, seaborn, simple_white
+    title='Monthly Sales Trend',
+    font=dict(family='Arial', size=14, color='white'),
+    plot_bgcolor='#1e1e1e',
+    paper_bgcolor='#1e1e1e'
+)
+fig.show()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Custom Colors \& Fonts}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+category_sales = df.groupby('Category')['Sales'].sum().reset_index()
+
+# Custom brand colors
+brand_colors = {
+    'Furniture': '#FF6B6B',
+    'Office Supplies': '#4ECDC4',
+    'Technology': '#45B7D1'
+}
+
+fig = px.bar(category_sales, x='Category', y='Sales',
+             color='Category',
+             color_discrete_map=brand_colors)
+
+fig.update_layout(
+    title={'text': 'Sales by Category',
+           'font': {'size': 24, 'family': 'Arial Black'}},
+    font=dict(family='Arial', size=14),
+    showlegend=False
+)
+fig.show()
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 8: EXPORTING
+% ============================================
+\section{Exporting Charts}
+
+\begin{frame}[fragile]{Export to HTML (Interactive)}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+category_sales = df.groupby('Category')['Sales'].sum().reset_index()
+
+fig = px.bar(category_sales, x='Category', y='Sales',
+             title='Sales by Category')
+
+# Export as HTML (interactive!)
+fig.write_html('sales_chart.html')
+print("Chart saved as sales_chart.html")
+\end{lstlisting}
+
+\vspace{0.3cm}
+\textbf{Use case}: Στείλτε το HTML file σε stakeholders που μπορούν να το ανοίξουν στον browser!
+\end{frame}
+
+\begin{frame}[fragile]{Export to Static Images (PNG, PDF)}
+\begin{lstlisting}[language=bash]
+# Requires: uv pip install kaleido
+\end{lstlisting}
+
+\begin{lstlisting}
+fig.write_image('sales_chart.png', width=1200, height=800)
+fig.write_image('sales_chart.pdf')
+\end{lstlisting}
+
+\vspace{0.3cm}
+\textbf{Use case}: PowerPoint presentations, reports
+\end{frame}
+
+\begin{frame}[fragile]{Embed in Presentations}
+\begin{lstlisting}
+# Export multiple charts for a presentation
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Chart 1: Sales by Category
+fig1 = px.bar(df.groupby('Category')['Sales'].sum().reset_index(),
+              x='Category', y='Sales',
+              title='Sales by Category')
+fig1.write_html('slide1_sales_category.html')
+
+# Chart 2: Monthly Trend
+monthly = df.groupby(
+    pd.to_datetime(df['Order Date']).dt.to_period('M')
+)['Sales'].sum().reset_index()
+fig2 = px.line(monthly, x='Order Date', y='Sales',
+               title='Monthly Sales Trend')
+fig2.write_html('slide2_monthly_trend.html')
+
+print("Presentation charts exported!")
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 9: HANDS-ON LABS
+% ============================================
+\section{Hands-On Lab}
+
+\begin{frame}{Lab 1: Executive Dashboard Charts}
+\textbf{Στόχος}: Δημιουργήστε 4 professional charts για executive presentation
+
+\begin{enumerate}
+    \item \textbf{KPI Overview}: Indicator chart με Total Sales
+    \item \textbf{Sales Trend}: Line chart με monthly trend
+    \item \textbf{Category Performance}: Grouped bar chart (Category \& Region)
+    \item \textbf{Top 10 Products}: Horizontal bar chart με τα top products
+\end{enumerate}
+
+\vspace{0.3cm}
+See detailed code in lesson materials!
+\end{frame}
+
+\begin{frame}[fragile]{Lab 2: Diagnostic Analytics}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Add Profit Margin
+df['Profit Margin'] = (df['Profit'] / df['Sales']) * 100
+
+# Problem: Which products have negative profits?
+negative_profit = df[df['Profit'] < 0].groupby('Sub-Category').agg({
+    'Profit': 'sum',
+    'Sales': 'sum'
+}).reset_index()
+
+negative_profit['Loss Amount'] = -negative_profit['Profit']
+
+fig = px.bar(negative_profit.sort_values('Loss Amount',
+                                         ascending=False),
+             x='Sub-Category',
+             y='Loss Amount',
+             title='Products with Losses (Negative Profit)',
+             color='Loss Amount',
+             color_continuous_scale='Reds')
+
+fig.write_html('diagnostic_losses.html')
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Lab 3: Year-over-Year Comparison}
+\begin{lstlisting}
+import plotly.express as px
+import pandas as pd
+
+df = pd.read_excel('Sample-Superstore.xlsx')
+df['Order Date'] = pd.to_datetime(df['Order Date'])
+df['Year'] = df['Order Date'].dt.year
+df['Month'] = df['Order Date'].dt.month
+
+# Monthly sales by Year
+monthly_yearly = df.groupby(['Year', 'Month'])['Sales'].sum().reset_index()
+
+fig = px.line(monthly_yearly, x='Month', y='Sales',
+              color='Year',
+              title='Year-over-Year Sales Comparison',
+              markers=True)
+
+fig.update_layout(
+    xaxis=dict(tickmode='linear', tick0=1, dtick=1),
+    yaxis_title='Sales ($)',
+    xaxis_title='Month',
+    hovermode='x unified'
+)
+
+fig.write_html('yoy_comparison.html')
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 10: BEST PRACTICES
+% ============================================
+\section{Best Practices}
+
+\begin{frame}{Best Practices για Professional Charts}
+\textbf{✅ DO}:
+\begin{enumerate}
+    \item \textbf{Clear titles}: "Monthly Sales Trend (2014-2017)" > "Chart 1"
+    \item \textbf{Axis labels}: Always label axes with units
+    \item \textbf{Color consistency}: Ίδια χρώματα για ίδιες categories
+    \item \textbf{Simplicity}: Μην υπερφορτώνετε με πληροφορίες
+    \item \textbf{Hover data}: Προσθέστε extra context
+    \item \textbf{Responsive design}: Test σε διαφορετικά screen sizes
+\end{enumerate}
+
+\vspace{0.3cm}
+\textbf{❌ DON'T}:
+\begin{enumerate}
+    \item \textbf{3D charts}: Δύσκολα στην ανάγνωση (use 2D)
+    \item \textbf{Too many colors}: Stick to 3-5 colors
+    \item \textbf{Tiny fonts}: Minimum 12px
+    \item \textbf{Pie charts με >6 slices}: Use bar chart instead
+    \item \textbf{Missing legends}: Πάντα legend όταν έχετε multiple series
+\end{enumerate}
+\end{frame}
+
+% ============================================
+% SECTION 11: COMPARISON
+% ============================================
+\section{Excel vs Plotly}
+
+\begin{frame}{Scenario: CEO ζητάει Sales Analysis}
+\textbf{Excel Approach (30 minutes)}:
+\begin{enumerate}
+    \item Open Excel file
+    \item Create pivot table
+    \item Insert chart
+    \item Manual formatting
+    \item Copy-paste to PowerPoint
+    \item \textbf{Result}: Static chart, δεν μπορείς να δεις details χωρίς Excel
+\end{enumerate}
+
+\vspace{0.5cm}
+\textbf{Plotly Approach (10 minutes)}:
+\begin{itemize}
+    \item 5 γραμμές Python code
+    \item \textbf{Result}: Interactive HTML chart, CEO μπορεί να κάνει zoom/hover για details!
+\end{itemize}
+\end{frame}
+
+% ============================================
+% SECTION 12: TROUBLESHOOTING
+% ============================================
+\section{Troubleshooting}
+
+\begin{frame}[fragile]{Common Issues}
+\textbf{Issue 1: Chart δεν εμφανίζεται}
+\begin{lstlisting}
+# If you don't see the chart in browser:
+fig.show()  # Opens in browser automatically
+
+# Alternatively:
+fig.write_html('chart.html')  # Open manually
+\end{lstlisting}
+
+\vspace{0.3cm}
+\textbf{Issue 2: Αργή απόδοση με μεγάλα datasets}
+\begin{lstlisting}
+# If you have >100K rows, sample the data:
+df_sample = df.sample(10000)  # Random 10K rows
+fig = px.scatter(df_sample, x='Sales', y='Profit')
+\end{lstlisting}
+
+\vspace{0.3cm}
+\textbf{Issue 3: Fonts δεν φαίνονται σωστά}
+\begin{lstlisting}
+fig.update_layout(font=dict(family='Arial'))  # Safe fallback
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 13: ASSIGNMENT
+% ============================================
+\section{Πρακτική Εργασία}
+
+\begin{frame}{Assignment: Presentation-Ready Report}
+\textbf{Στόχος}: Δημιουργήστε ένα presentation-ready report με 5 interactive charts
+
+\vspace{0.3cm}
+\textbf{Requirements}:
+\begin{enumerate}
+    \item \textbf{KPI Summary}: Total Sales, Profit, Orders (Indicator chart)
+    \item \textbf{Trend Analysis}: Monthly sales trend (line chart)
+    \item \textbf{Category Performance}: Sales by Category \& Region (grouped bar)
+    \item \textbf{Geographic Analysis}: Sales by State (bubble map)
+    \item \textbf{Diagnostic Chart}: Low profit margin Sub-Categories (bar chart)
+\end{enumerate}
+
+\vspace{0.3cm}
+\textbf{Deliverables}:
+\begin{itemize}
+    \item \texttt{charts\_report.py} (Python script)
+    \item \texttt{charts/} folder με 5 HTML files
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Bonus (+10\%)}:
+Custom theme, animated chart, ή subplots
+\end{frame}
+
+% ============================================
+% SECTION 14: SELF-ASSESSMENT
+% ============================================
+\section{Ασκήσεις Αυτο-Αξιολόγησης}
+
+\begin{frame}{Ασκήσεις Αυτο-Αξιολόγησης}
+\textbf{Level 1: Basic}
+\begin{enumerate}
+    \item Δημιουργήστε bar chart για Sales by Region
+    \item Δημιουργήστε line chart για Profit trend (monthly)
+    \item Εξάγετε το chart ως HTML
+\end{enumerate}
+
+\vspace{0.3cm}
+\textbf{Level 2: Intermediate}
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item Scatter plot: Discount vs Profit Margin (colored by Category)
+    \item Pie chart για Sales distribution by Ship Mode
+    \item Custom hover template που δείχνει Sales και Profit
+\end{enumerate}
+
+\vspace{0.3cm}
+\textbf{Level 3: Advanced}
+\begin{enumerate}
+    \setcounter{enumi}{6}
+    \item Subplots: Sales vs Profit by Category (2 charts δίπλα-δίπλα)
+    \item Animated bar chart: Top 10 Customers ανά χρόνο
+    \item Dashboard με dropdown filter για Category selection
+\end{enumerate}
+\end{frame}
+
+% ============================================
+% SECTION 15: RESOURCES
+% ============================================
+\section{Πηγές \& Περαιτέρω Μελέτη}
+
+\begin{frame}{Πηγές \& Περαιτέρω Μελέτη}
+\textbf{Documentation}:
+\begin{itemize}
+    \item Plotly Python Documentation: \url{https://plotly.com/python/}
+    \item Plotly Express API
+    \item Plotly Graph Objects
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Gallery \& Examples}:
+\begin{itemize}
+    \item Plotly Chart Gallery
+    \item Plotly Community Forum
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Tutorials}:
+\begin{itemize}
+    \item "Interactive Data Visualization with Plotly" - DataCamp
+    \item "Plotly for Python Tutorial" - Real Python
+\end{itemize}
+\end{frame}
+
+% ============================================
+% SECTION 16: NEXT WEEK
+% ============================================
+\section{Προετοιμασία για την Επόμενη Εβδομάδα}
+
+\begin{frame}{Εβδομάδα 9: Το Πρώτο σας Analytics Dashboard}
+Θα μάθουμε:
+\begin{itemize}
+    \item Streamlit basics
+    \item Συνδυασμός Plotly charts σε web app
+    \item Filters, widgets, layouts
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{To-Do}:
+\begin{enumerate}
+    \item Ολοκληρώστε την εργασία της εβδομάδας (5 charts)
+    \item Εξασκηθείτε με διαφορετικά chart types
+    \item Εγκαταστήστε Streamlit: \texttt{uv pip install streamlit}
+\end{enumerate}
+\end{frame}
+
+% ============================================
+% FINAL SLIDE
+% ============================================
+\begin{frame}
+\centering
+\Huge Καλή Επιτυχία! 📊
+
+\vspace{1cm}
+\normalsize
+Για ερωτήσεις: eClass Forum ή hagyropoulos@unipi.gr
+\end{frame}
+
+\end{document}

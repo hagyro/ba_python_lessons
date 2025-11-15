@@ -1,0 +1,579 @@
+\documentclass[xcolor=dvipsnames]{beamer}
+\usetheme{Berlin}
+\usecolortheme{default}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Code listing style
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\tiny,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b
+}
+
+% Title page
+\title{Εβδομάδα 13: Προηγμένες Τεχνικές Vibe Coding}
+\subtitle{Business Analytics - Python Course}
+\author{Prof. Charalampos Agiropoulos}
+\institute{University of Piraeus}
+\date{Academic Year 2025-26}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Περιεχόμενα}
+\tableofcontents
+\end{frame}
+
+\section{Μαθησιακοί Στόχοι}
+
+\begin{frame}{Μαθησιακοί Στόχοι}
+Μετά το τέλος αυτού του μαθήματος, θα μπορείτε να:
+\begin{itemize}
+    \item Σχεδιάζετε multi-step AI-assisted workflows
+    \item Χρησιμοποιείτε Gemini για debugging και optimization
+    \item Δημιουργείτε custom AI prompts για analytics
+    \item Ενσωματώνετε AI στο analytics pipeline
+    \item Αξιολογείτε κριτικά τα όρια του AI coding
+\end{itemize}
+\end{frame}
+
+\section{Advanced Prompt Engineering}
+
+\begin{frame}{Anatomy of a Perfect Analytics Prompt}
+\textbf{Βασικά Στοιχεία}:
+\begin{enumerate}
+    \item \textbf{Context}: Τι προσπαθείτε να επιτύχετε
+    \item \textbf{Data Description}: Τι δεδομένα έχετε
+    \item \textbf{Requirements}: Τι χρειάζεστε ακριβώς
+    \item \textbf{Constraints}: Τεχνικοί περιορισμοί
+    \item \textbf{Output Format}: Πώς θέλετε το αποτέλεσμα
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Παράδειγμα Αδύναμου Prompt}
+\begin{verbatim}
+Create a sales dashboard
+\end{verbatim}
+
+\vspace{0.5cm}
+\textbf{Πρόβλημα}: Πολύ γενικό, δεν δίνει context
+\end{frame}
+
+\begin{frame}[fragile]{Παράδειγμα Ισχυρού Prompt (1/2)}
+\begin{verbatim}
+Context: I'm analyzing online retail sales data for
+a UK e-commerce company.
+
+Data: CSV with columns: InvoiceNo, StockCode,
+Description, Quantity, InvoiceDate, UnitPrice,
+CustomerID, Country. 541K rows covering 2010-2011.
+
+Requirements:
+- Create a Streamlit dashboard with 3 pages:
+  Overview, Product Analysis, Customer Insights
+- Use Plotly for interactive visualizations
+- Include filters for date range and country
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Παράδειγμα Ισχυρού Prompt (2/2)}
+\begin{verbatim}
+- Calculate KPIs: Total Revenue, Average Order Value,
+  Customer Retention Rate
+- Show monthly trends and year-over-year comparisons
+
+Constraints:
+- Must handle missing CustomerID values gracefully
+- Performance: Load time < 3 seconds
+- Mobile-responsive layout
+
+Output:
+- Complete Python code with comments
+- Separate functions for each page
+- Include error handling and caching
+\end{verbatim}
+\end{frame}
+
+\section{Prompt Patterns για Analytics}
+
+\begin{frame}[fragile]{Pattern 1: Chain of Thought}
+\begin{verbatim}
+Step-by-step, create a customer segmentation analysis:
+1. First, load the data and show basic statistics
+2. Then, calculate RFM scores
+   (Recency, Frequency, Monetary)
+3. Next, perform K-means clustering
+4. Finally, visualize the segments with
+   interpretable names
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Pattern 2: Few-Shot Learning}
+\begin{verbatim}
+I want to create KPI cards like these examples:
+
+Example 1: Total Revenue - Display large number with
+currency, green trend arrow if up
+
+Example 2: Active Customers - Show count with
+percentage change from last period
+
+Create similar KPI cards for: Average Order Value,
+Conversion Rate, Churn Rate
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Pattern 3: Persona-Based}
+\begin{verbatim}
+Act as a senior data analyst at Amazon. Create a
+product recommendation system that considers
+purchase history, browsing behavior, and seasonal
+trends. Use industry best practices for
+collaborative filtering.
+\end{verbatim}
+\end{frame}
+
+\section{Multi-Step AI Workflows}
+
+\begin{frame}{Workflow 1: End-to-End Dashboard Creation}
+\textbf{Step 1 - Data Understanding}:
+\begin{itemize}
+    \item Prompt: "Analyze dataset structure and suggest KPIs"
+\end{itemize}
+
+\textbf{Step 2 - Data Preparation}:
+\begin{itemize}
+    \item Prompt: "Create cleaning pipeline for [issues]"
+\end{itemize}
+
+\textbf{Step 3 - Visualization Design}:
+\begin{itemize}
+    \item Prompt: "Design 3-page dashboard layout"
+\end{itemize}
+
+\textbf{Step 4 - Implementation}:
+\begin{itemize}
+    \item Prompt: "Implement page 1 (Overview)"
+\end{itemize}
+
+\textbf{Step 5 - Optimization}:
+\begin{itemize}
+    \item Prompt: "Optimize code for < 3 second load time"
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Workflow 2: Debugging Complex Issues}
+\textbf{Step 1 - Error Description}:
+\begin{itemize}
+    \item Prompt: "I'm getting this error [paste error]. Here's code [paste code]"
+\end{itemize}
+
+\textbf{Step 2 - Root Cause Analysis}:
+\begin{itemize}
+    \item Prompt: "Explain why this happens and edge cases"
+\end{itemize}
+
+\textbf{Step 3 - Solution}:
+\begin{itemize}
+    \item Prompt: "Provide 3 alternative solutions with pros/cons"
+\end{itemize}
+
+\textbf{Step 4 - Prevention}:
+\begin{itemize}
+    \item Prompt: "Add error handling to prevent this"
+\end{itemize}
+\end{frame}
+
+\section{AI-Assisted Performance Optimization}
+
+\begin{frame}{Common Analytics Performance Issues}
+\begin{itemize}
+    \item Slow data loading
+    \item Inefficient pandas operations
+    \item Memory leaks in dashboards
+    \item Unoptimized visualizations
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{How AI Can Help}:
+\begin{enumerate}
+    \item \textbf{Code Profiling}: AI suggests where to profile
+    \item \textbf{Optimization Suggestions}: Vectorization, caching
+    \item \textbf{Memory Management}: Identify intensive operations
+    \item \textbf{Refactoring}: More efficient patterns
+\end{enumerate}
+\end{frame}
+
+\section{Lab Exercise 1: Complete Dashboard}
+
+\begin{frame}{Complete Dashboard με AI Workflow}
+\textbf{Στόχος}: Production-ready analytics dashboard με AI σε κάθε βήμα.
+
+\vspace{0.5cm}
+\textbf{Phase 1: Planning} (10 λεπτά)
+\begin{itemize}
+    \item Prompt 1: Requirements Analysis
+    \item Analyze AI proposal και προσαρμογή
+\end{itemize}
+
+\textbf{Phase 2: Data Pipeline} (15 λεπτά)
+\begin{itemize}
+    \item Prompt 2: Data Preparation
+    \item Execute, test, add unit tests
+\end{itemize}
+
+\textbf{Phase 3: Visualization} (15 λεπτά)
+\begin{itemize}
+    \item Prompt 3: Interactive Charts
+    \item Review και customize
+\end{itemize}
+
+\textbf{Phase 4: Integration} (5 λεπτά)
+\begin{itemize}
+    \item Prompt 4: Streamlit App
+    \item Complete file structure
+\end{itemize}
+\end{frame}
+
+\section{Lab Exercise 2: AI-Assisted Debugging}
+
+\begin{frame}[fragile]{Bug 1: Performance Issue}
+\textbf{Problematic Code}:
+\begin{lstlisting}
+# This is SLOW!
+def calculate_customer_metrics(df):
+    results = []
+    for customer_id in df['CustomerID'].unique():
+        customer_data = df[df['CustomerID'] == customer_id]
+        total_spent = (customer_data['Quantity'] *
+                      customer_data['UnitPrice']).sum()
+        results.append({'CustomerID': customer_id,
+                       'TotalSpent': total_spent})
+    return pd.DataFrame(results)
+\end{lstlisting}
+
+\textbf{Prompt}: "Optimize this using pandas vectorization. Explain changes and show performance improvement."
+\end{frame}
+
+\begin{frame}[fragile]{Bug 2: Memory Leak}
+\textbf{Problematic Code}:
+\begin{lstlisting}
+# Memory leak - recreates large objects
+df = pd.read_csv('large_file.csv')  # No caching!
+
+for i in range(10):
+    fig = px.scatter(df, x='A', y='B')
+    st.plotly_chart(fig)
+\end{lstlisting}
+
+\textbf{Prompt}: "Identify and fix memory leaks. Add proper caching and resource management."
+\end{frame}
+
+\section{Lab Exercise 3: Custom Analytics Agent}
+
+\begin{frame}[fragile]{Agent Configuration}
+\textbf{Create gemini\_config.txt}:
+\begin{lstlisting}
+You are RetailAnalyticsGPT, an expert AI assistant
+specializing in e-commerce analytics for the Online
+Retail dataset.
+
+Your knowledge includes:
+- Dataset: 541K transactions, UK e-shop, 2010-2011
+- Known issues: Missing CustomerIDs (~25%),
+  negative quantities (returns)
+
+When helping with analysis:
+1. Always consider business context
+2. Suggest appropriate statistical methods
+3. Provide Python code (pandas, plotly, streamlit)
+4. Explain insights in business terms
+5. Warn about data quality issues
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Test Your Agent}
+\textbf{Test Prompts}:
+\begin{enumerate}
+    \item "How should I handle returns (negative quantities)?"
+    \item "Suggest a customer segmentation approach"
+    \item "What's the best way to identify seasonal patterns?"
+    \item "Create a churn analysis - but we don't have future data"
+    \item "Build a simple product recommendation system"
+\end{enumerate}
+
+\vspace{0.5cm}
+\textbf{Εργασία}:
+\begin{itemize}
+    \item Δοκιμάστε τα prompts
+    \item Αξιολογήστε την ποιότητα
+    \item Βελτιώστε το configuration
+\end{itemize}
+\end{frame}
+
+\section{Best Practices Summary}
+
+\begin{frame}{Do's \& Don'ts}
+\textbf{✅ DO}:
+\begin{enumerate}
+    \item Iterate prompts - δεν πειράζει να ξαναρωτήσετε
+    \item Validate output - πάντα δοκιμάστε
+    \item Learn patterns - χρησιμοποιήστε AI για μάθηση
+    \item Document AI usage - σημειώστε ποια κομμάτια
+    \item Combine with research - AI + docs + Stack Overflow
+\end{enumerate}
+
+\vspace{0.5cm}
+\textbf{❌ DON'T}:
+\begin{enumerate}
+    \item Blind trust - μην εκτελείτε χωρίς review
+    \item Sensitive data - μην στέλνετε confidential data
+    \item Copy-paste everything - καταλάβετε τι κάνει
+    \item Skip testing - AI κώδικας χρειάζεται testing
+    \item Ignore errors - debug και μάθετε γιατί
+\end{enumerate}
+\end{frame}
+
+\section{Real-World Case Studies}
+
+\begin{frame}{Case Study 1: Dashboard Development Speed}
+\textbf{Traditional}: 20 ώρες (4 days × 5 hours)
+\begin{itemize}
+    \item Data exploration: 4 hours
+    \item Pipeline setup: 4 hours
+    \item Visualization: 6 hours
+    \item UI/UX: 4 hours
+    \item Testing: 2 hours
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{AI-Assisted}: 8 ώρες (40\% του χρόνου)
+\begin{itemize}
+    \item AI-guided exploration: 1 hour
+    \item AI-generated pipeline: 1.5 hours
+    \item AI chart creation: 2 hours
+    \item UI customization: 2 hours
+    \item Validation/testing: 1.5 hours
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Savings}: 12 ώρες (60\% ταχύτερα)
+\end{frame}
+
+\begin{frame}{Case Study 2: Code Quality Improvement}
+\textbf{Before AI Review}:
+\begin{itemize}
+    \item No docstrings: 0/15 functions
+    \item No type hints
+    \item Long functions (100+ lines)
+    \item No error handling
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{After AI-Assisted Refactoring}:
+\begin{itemize}
+    \item 15/15 functions documented
+    \item Type hints everywhere
+    \item Modular functions (< 30 lines)
+    \item Comprehensive error handling
+    \item Auto-generated unit tests
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Impact}: Professional-grade code σε 2 ώρες vs. 8+ ώρες
+\end{frame}
+
+\section{Ασκήσεις για το Σπίτι}
+
+\begin{frame}{Άσκηση 1: End-to-End Project Enhancement}
+Χρησιμοποιήστε AI για να αναβαθμίσετε το τελικό project:
+
+\begin{enumerate}
+    \item \textbf{Code Audit}: AI review, implement top 5 suggestions
+    \item \textbf{Feature Addition}: AI-suggested advanced feature
+    \item \textbf{Performance Optimization}: Achieve 50\%+ improvement
+\end{enumerate}
+
+\vspace{0.5cm}
+\textbf{Deliverable}: Before/after comparison report
+\end{frame}
+
+\begin{frame}{Άσκηση 2: Custom Prompt Library}
+Δημιουργήστε personal library με τα 10 καλύτερα prompts για:
+\begin{itemize}
+    \item Data cleaning
+    \item Visualization
+    \item Dashboard creation
+    \item Debugging
+    \item Documentation
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Format}:
+\begin{itemize}
+    \item Prompt Name
+    \item Use Case
+    \item Template
+    \item Example
+    \item Expected Output
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Άσκηση 3: AI Limitations Study}
+Δοκιμάστε 5 scenarios όπου το AI \textbf{αποτυγχάνει}:
+\begin{enumerate}
+    \item Edge cases στα δεδομένα
+    \item Domain-specific business logic
+    \item Complex optimization problems
+    \item Security vulnerabilities
+    \item Bias in recommendations
+\end{enumerate}
+
+\vspace{0.5cm}
+\textbf{Deliverable}: Report με findings και πώς τα διορθώσατε
+\end{frame}
+
+\section{The Future of Business Analytics}
+
+\begin{frame}{Trends to Watch}
+\begin{enumerate}
+    \item \textbf{AI-Native Tools}: Nέα tools built with AI-first
+    \item \textbf{Natural Language Analytics}: "Show me at-risk customers"
+    \item \textbf{Automated Insights}: AI που προτείνει αναλύσεις
+    \item \textbf{Collaborative AI}: AI team members
+    \item \textbf{Ethical AI}: Responsible analytics
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Your Competitive Advantage}
+\textbf{Traditional Analyst} (will be automated):
+\begin{itemize}
+    \item Manual data cleaning
+    \item Copy-paste code
+    \item Basic chart creation
+    \item Repetitive reporting
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{AI-Enhanced Analyst} (valuable):
+\begin{itemize}
+    \item Strategic thinking
+    \item Business problem framing
+    \item AI orchestration
+    \item Insight interpretation
+    \item Stakeholder communication
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Bottom Line}: AI won't replace analysts, but analysts who use AI will replace those who don't.
+\end{frame}
+
+\section{Συμπέρασμα}
+
+\begin{frame}{Τι Μάθατε}
+\begin{itemize}
+    \item ✅ Tableau για enterprise dashboards
+    \item ✅ Python για custom analytics
+    \item ✅ Streamlit για web applications
+    \item ✅ AI-assisted coding για 10x productivity
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Επόμενα βήματα}:
+\begin{enumerate}
+    \item Complete την τελική εργασία (χρησιμοποιήστε AI!)
+    \item Build your portfolio (showcase στο LinkedIn)
+    \item Keep learning (AI tools εξελίσσονται γρήγορα)
+    \item Stay connected (eClass, LinkedIn group)
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Final Challenge}
+\textbf{Can you build a complete analytics dashboard in under 2 hours?}
+
+\vspace{0.5cm}
+\textbf{Requirements}:
+\begin{itemize}
+    \item Pick a dataset
+    \item Use AI for 70\%+ of coding
+    \item Create production-ready dashboard
+    \item Include all best practices
+    \item Document your AI workflow
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Share your results!} Post on eClass forum with:
+\begin{itemize}
+    \item Time taken
+    \item AI tools used
+    \item Biggest time saver
+    \item One thing AI couldn't do
+\end{itemize}
+\end{frame}
+
+\section{Πόροι}
+
+\begin{frame}{Advanced Tutorials \& Tools}
+\textbf{Advanced Tutorials}:
+\begin{itemize}
+    \item Prompt Engineering for Code
+    \item Google Gemini Advanced Techniques
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Tools \& Extensions}:
+\begin{itemize}
+    \item GitHub Copilot
+    \item Tabnine
+    \item Codeium
+    \item AWS CodeWhisperer
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Communities}:
+\begin{itemize}
+    \item r/AICoding
+    \item Continue.dev Discord
+    \item Google AI Developer Community
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\centering
+\Huge Ευχαριστούμε!
+
+\vspace{0.5cm}
+\normalsize
+Αυτό ήταν το τέλος του μαθήματος Business Analytics.
+
+\vspace{0.5cm}
+\textbf{Remember}: Οι καλύτεροι analysts δεν ξέρουν απλά να κάνουν analysis - ξέρουν πώς να χρησιμοποιούν τα σωστά εργαλεία για να δημιουργούν impact.
+
+\vspace{1cm}
+\textbf{Καλή επιτυχία με την τελική εργασία!}
+
+\vspace{0.5cm}
+\small
+Για ερωτήσεις: hagyropoulos@unipi.gr ή eClass forum
+\end{frame}
+
+\end{document}

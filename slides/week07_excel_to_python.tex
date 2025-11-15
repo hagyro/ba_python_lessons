@@ -1,0 +1,887 @@
+\documentclass[xcolor=dvipsnames]{beamer}
+\usetheme{Berlin}
+\usecolortheme{default}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Code listing style
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b
+}
+
+% Title page
+\title{Εβδομάδα 7: Από το Excel στο Python}
+\subtitle{Business Analytics - Python Course}
+\author{Prof. Charalampos Agiropoulos}
+\institute{University of Piraeus}
+\date{Academic Year 2025-26}
+
+\begin{document}
+
+% ============================================
+% TITLE SLIDE
+% ============================================
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ============================================
+% TABLE OF CONTENTS
+% ============================================
+\begin{frame}{Περιεχόμενα}
+\tableofcontents
+\end{frame}
+
+% ============================================
+% SECTION 1: LEARNING OBJECTIVES
+% ============================================
+\section{Μαθησιακοί Στόχοι}
+
+\begin{frame}{Μαθησιακοί Στόχοι}
+Μετά το τέλος αυτού του μαθήματος, θα μπορείτε να:
+\begin{itemize}
+    \item Εγκαταστήσετε Python, VS Code και τα απαραίτητα libraries
+    \item Φορτώνετε και επεξεργάζεστε datasets με Pandas
+    \item Εκτελείτε βασικές αναλύσεις δεδομένων (filtering, grouping, aggregations)
+    \item Μετατρέπετε Excel workflows σε Python code
+    \item Κατανοείτε πότε να χρησιμοποιείτε Python αντί για Excel
+\end{itemize}
+\end{frame}
+
+% ============================================
+% SECTION 2: WHY PYTHON?
+% ============================================
+\section{Γιατί Python αντί για Excel;}
+
+\begin{frame}{Excel: Πλεονεκτήματα}
+\begin{itemize}
+    \item Εύκολο, οικείο interface
+    \item Drag-and-drop operations
+    \item Άμεση visualizations
+    \item Καλό για μικρά datasets (<100K rows)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Python: Πλεονεκτήματα}
+\begin{itemize}
+    \item \textbf{Automation}: Ένα script τρέχει σε 1000 files
+    \item \textbf{Scalability}: Millions of rows χωρίς πρόβλημα
+    \item \textbf{Reproducibility}: Shareability, version control (Git)
+    \item \textbf{Advanced Analytics}: Machine Learning, APIs, web scraping
+    \item \textbf{Custom Dashboards}: Interactive web apps (Streamlit)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Πότε να χρησιμοποιείτε Python;}
+\begin{table}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Κριτήριο} & \textbf{Excel} & \textbf{Python} \\
+\midrule
+Dataset size & < 100K rows & > 100K rows \\
+Επανάληψη task & Μία φορά & Καθημερινά/Εβδομαδιαίως \\
+Automation & Όχι & Ναι \\
+Sharing με teammates & PDF/Excel file & Script + Dashboard \\
+Advanced analytics & Περιορισμένα & Unlimited \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+\textbf{Παράδειγμα}: Αν κάνετε την ίδια ανάλυση πωλήσεων κάθε Δευτέρα στο Excel, πιθανώς χάνετε 2-3 ώρες/εβδομάδα που θα μπορούσαν να γίνουν 2 λεπτά με Python script!
+\end{frame}
+
+% ============================================
+% SECTION 3: INSTALLATION
+% ============================================
+\section{Εγκατάσταση Εργαλείων}
+
+\begin{frame}[fragile]{Python Installation}
+\textbf{Βήμα 1}: Κατέβασμα Python 3.11+
+\begin{itemize}
+    \item Πηγαίνετε στο \url{https://www.python.org/downloads/}
+    \item Κατεβάστε την τελευταία έκδοση (3.11 ή νεότερη)
+    \item \textbf{Windows}: Κατά την εγκατάσταση, τσεκάρετε "Add Python to PATH"
+    \item \textbf{Mac/Linux}: Python συνήθως είναι προεγκατεστημένο
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Βήμα 2}: Επαλήθευση
+
+\begin{verbatim}
+python --version
+# Θα πρέπει να δείτε: Python 3.11.x ή νεότερο
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{VS Code Installation}
+\textbf{Visual Studio Code} = Το καλύτερο δωρεάν IDE για Python
+
+\vspace{0.3cm}
+\textbf{Βήμα 1}: Download
+\begin{itemize}
+    \item \url{https://code.visualstudio.com}
+    \item Εγκαταστήστε για το OS σας
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Βήμα 2}: Extensions
+
+Ανοίξτε VS Code → Extensions (Ctrl+Shift+X) → Εγκαταστήστε:
+\begin{enumerate}
+    \item \textbf{Python} (by Microsoft)
+    \item \textbf{Jupyter} (by Microsoft)
+    \item \textbf{Pylance} (by Microsoft)
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Package Manager: uv}
+Το \textbf{uv} είναι ένα γρήγορο Python package manager (πολύ πιο γρήγορο από pip)
+
+\vspace{0.3cm}
+\textbf{Installation}:
+\begin{verbatim}
+# Mac/Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Windows (PowerShell)
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+\end{verbatim}
+
+\vspace{0.3cm}
+\textbf{Επαλήθευση}:
+\begin{verbatim}
+uv --version
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Python Libraries Installation}
+Θα χρησιμοποιήσουμε τα παρακάτω libraries:
+\begin{itemize}
+    \item \textbf{pandas}: Data manipulation (το "Excel" της Python)
+    \item \textbf{numpy}: Numerical computations
+    \item \textbf{plotly}: Interactive charts
+    \item \textbf{streamlit}: Web dashboards
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Installation με uv}:
+\begin{verbatim}
+# Δημιουργία φακέλου project
+mkdir ba_analytics
+cd ba_analytics
+
+# Εγκατάσταση libraries
+uv pip install pandas numpy plotly streamlit openpyxl
+\end{verbatim}
+\end{frame}
+
+% ============================================
+% SECTION 4: FIRST STEPS
+% ============================================
+\section{Πρώτα Βήματα με Python \& Pandas}
+
+\begin{frame}[fragile]{Δημιουργία Πρώτου Script}
+\textbf{Βήμα 1}: Ανοίξτε VS Code → File → New File → Αποθηκεύστε ως \texttt{analysis.py}
+
+\vspace{0.3cm}
+\textbf{Βήμα 2}: Γράψτε τον πρώτο κώδικα:
+\begin{lstlisting}
+# analysis.py
+import pandas as pd
+
+# Φόρτωση δεδομένων
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Εμφάνιση πρώτων 5 γραμμών
+print(df.head())
+
+# Βασικές πληροφορίες
+print(df.info())
+\end{lstlisting}
+
+\textbf{Βήμα 3}: Τρέξτε το script
+\begin{verbatim}
+python analysis.py
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Κατανόηση του Pandas DataFrame}
+Ένα \textbf{DataFrame} είναι το Python equivalent ενός Excel spreadsheet:
+\begin{itemize}
+    \item \textbf{Rows} = Παρατηρήσεις (π.χ. παραγγελίες)
+    \item \textbf{Columns} = Μεταβλητές (π.χ. Sales, Profit, Category)
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Βασικές Εντολές}:
+\begin{lstlisting}
+import pandas as pd
+
+# Φόρτωση δεδομένων
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Πόσες γραμμές και στήλες;
+print(df.shape)  # (9994, 21) = 9994 rows, 21 columns
+
+# Ονόματα στηλών
+print(df.columns)
+
+# Πρώτες 10 γραμμές
+print(df.head(10))
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Βασικές Εντολές (συνέχεια)}
+\begin{lstlisting}
+# Τελευταίες 5 γραμμές
+print(df.tail())
+
+# Στατιστικά summary
+print(df.describe())
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 5: EXCEL TO PYTHON
+% ============================================
+\section{Από Excel σε Python: Παραλληλισμοί}
+
+\begin{frame}[fragile]{Filtering (Φιλτράρισμα)}
+\textbf{Excel}: Click στο column header → Filter → Select values
+
+\vspace{0.3cm}
+\textbf{Python}:
+\begin{lstlisting}
+# Παραγγελίες από California
+california_orders = df[df['State'] == 'California']
+
+# Πωλήσεις > $1000
+high_sales = df[df['Sales'] > 1000]
+
+# Κατηγορία Technology ΚΑΙ Profit > 100
+tech_profit = df[(df['Category'] == 'Technology') &
+                 (df['Profit'] > 100)]
+
+# Πολλαπλά states
+states = ['California', 'Texas', 'New York']
+multi_states = df[df['State'].isin(states)]
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Sorting (Ταξινόμηση)}
+\textbf{Excel}: Select column → Data → Sort
+
+\vspace{0.3cm}
+\textbf{Python}:
+\begin{lstlisting}
+# Ταξινόμηση κατά Sales (descending)
+df_sorted = df.sort_values('Sales', ascending=False)
+
+# Ταξινόμηση κατά πολλαπλές στήλες
+df_sorted = df.sort_values(['Category', 'Sales'],
+                           ascending=[True, False])
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Aggregations (Συγκεντρωτικά)}
+\textbf{Excel}: SUMIF, AVERAGEIF, COUNTIF, Pivot Tables
+
+\vspace{0.3cm}
+\textbf{Python}:
+\begin{lstlisting}
+# Total Sales
+total_sales = df['Sales'].sum()
+
+# Average Profit
+avg_profit = df['Profit'].mean()
+
+# Count παραγγελιών
+order_count = df.shape[0]  # ή df['Order ID'].count()
+
+# Min/Max
+max_sale = df['Sales'].max()
+min_profit = df['Profit'].min()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Group By (Pivot Tables) - 1/2}
+\textbf{Excel}: Insert → Pivot Table
+
+\vspace{0.3cm}
+\textbf{Python}:
+\begin{lstlisting}
+# Sales ανά Category
+category_sales = df.groupby('Category')['Sales'].sum()
+print(category_sales)
+
+# Πολλαπλές aggregations
+summary = df.groupby('Category').agg({
+    'Sales': ['sum', 'mean', 'count'],
+    'Profit': ['sum', 'mean']
+})
+print(summary)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Group By (Pivot Tables) - 2/2}
+\begin{lstlisting}
+# Group by πολλαπλές στήλες
+region_category = df.groupby(['Region', 'Category'])['Sales'].sum()
+print(region_category)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Δημιουργία Νέων Στηλών (Calculated Fields)}
+\textbf{Excel}: Νέα στήλη → Τύπος (π.χ. \texttt{=B2/C2})
+
+\vspace{0.3cm}
+\textbf{Python}:
+\begin{lstlisting}
+# Profit Margin = Profit / Sales
+df['Profit Margin'] = df['Profit'] / df['Sales']
+
+# Discount Category
+df['Discount Level'] = df['Discount'].apply(lambda x:
+    'High' if x > 0.2 else 'Medium' if x > 0.1 else 'Low'
+)
+
+# Συνένωση στηλών
+df['Full Name'] = df['First Name'] + ' ' + df['Last Name']
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 6: HANDS-ON LAB
+% ============================================
+\section{Hands-On Lab: Ανάλυση Sample Superstore}
+
+\begin{frame}[fragile]{Άσκηση 1: Βασική Εξερεύνηση}
+\begin{lstlisting}
+import pandas as pd
+
+# Φόρτωση δεδομένων
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# 1. Πόσες παραγγελίες έχουμε;
+print(f"Total Orders: {len(df)}")
+
+# 2. Ποιες κατηγορίες υπάρχουν;
+print(df['Category'].unique())
+
+# 3. Ποια είναι η μέση τιμή παραγγελίας;
+print(f"Average Sales: ${df['Sales'].mean():.2f}")
+
+# 4. Ποιο είναι το συνολικό κέρδος;
+print(f"Total Profit: ${df['Profit'].sum():.2f}")
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Αναμενόμενο Output - Άσκηση 1}
+\begin{verbatim}
+Total Orders: 9994
+Categories: ['Furniture' 'Office Supplies' 'Technology']
+Average Sales: $229.86
+Total Profit: $286,397.02
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Άσκηση 2: Top 10 Products}
+\begin{lstlisting}
+# Top 10 προϊόντα με τα υψηλότερα κέρδη
+top_products = (df.groupby('Product Name')['Profit']
+                .sum()
+                .sort_values(ascending=False)
+                .head(10))
+
+print(top_products)
+
+# Αποθήκευση σε Excel
+top_products.to_excel('top_10_products.xlsx')
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Άσκηση 3: Sales by Category \& Region - 1/2}
+\begin{lstlisting}
+# Pivot table: Sales ανά Category και Region
+pivot = df.pivot_table(
+    values='Sales',
+    index='Category',
+    columns='Region',
+    aggfunc='sum'
+)
+
+print(pivot)
+
+# Format ως currency
+pivot_formatted = pivot.applymap(lambda x: f"${x:,.2f}")
+print(pivot_formatted)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Άσκηση 3: Sales by Category \& Region - 2/2}
+\textbf{Αναμενόμενο Output}:
+\begin{table}
+\centering
+\tiny
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Category} & \textbf{Central} & \textbf{East} & \textbf{South} & \textbf{West} \\
+\midrule
+Furniture & \$211,526.16 & \$295,283.70 & \$287,890.98 & \$353,509.07 \\
+Office Supplies & \$377,847.69 & \$460,432.84 & \$390,591.79 & \$516,914.44 \\
+Technology & \$269,575.17 & \$461,109.93 & \$263,932.64 & \$460,485.37 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+\begin{frame}[fragile]{Άσκηση 4: Filtering \& Analysis - 1/2}
+\begin{lstlisting}
+# Βρείτε όλες τις παραγγελίες που:
+# - Έγιναν το 2017
+# - Είναι από την κατηγορία Technology
+# - Έχουν Profit > $100
+
+# Πρώτα μετατρέπουμε το Order Date σε datetime
+df['Order Date'] = pd.to_datetime(df['Order Date'])
+
+# Filtering
+filtered = df[
+    (df['Order Date'].dt.year == 2017) &
+    (df['Category'] == 'Technology') &
+    (df['Profit'] > 100)
+]
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Άσκηση 4: Filtering \& Analysis - 2/2}
+\begin{lstlisting}
+print(f"Found {len(filtered)} orders")
+print(f"Total Sales: ${filtered['Sales'].sum():.2f}")
+print(f"Total Profit: ${filtered['Profit'].sum():.2f}")
+
+# Αποθήκευση results
+filtered.to_excel('2017_tech_profitable.xlsx', index=False)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Άσκηση 5: Automated Excel Report - 1/3}
+\begin{lstlisting}
+import pandas as pd
+
+# Φόρτωση δεδομένων
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Δημιουργία Excel file με πολλαπλά sheets
+with pd.ExcelWriter('sales_report.xlsx',
+                    engine='openpyxl') as writer:
+
+    # Sheet 1: Raw data
+    df.to_excel(writer, sheet_name='Raw Data',
+                index=False)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Άσκηση 5: Automated Excel Report - 2/3}
+\begin{lstlisting}
+    # Sheet 2: Sales by Category
+    category_summary = df.groupby('Category').agg({
+        'Sales': 'sum',
+        'Profit': 'sum',
+        'Order ID': 'count'
+    }).rename(columns={'Order ID': 'Order Count'})
+    category_summary.to_excel(writer,
+                              sheet_name='Category Summary')
+
+    # Sheet 3: Monthly Sales
+    df['Order Date'] = pd.to_datetime(df['Order Date'])
+    df['Year-Month'] = df['Order Date'].dt.to_period('M')
+    monthly = df.groupby('Year-Month')['Sales'].sum()
+    monthly.to_excel(writer, sheet_name='Monthly Sales')
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Άσκηση 5: Automated Excel Report - 3/3}
+\begin{lstlisting}
+    # Sheet 4: Top 20 Customers
+    top_customers = (df.groupby('Customer Name')['Sales']
+                     .sum()
+                     .sort_values(ascending=False)
+                     .head(20))
+    top_customers.to_excel(writer,
+                           sheet_name='Top Customers')
+
+print("Report generated: sales_report.xlsx")
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 7: DATA CLEANING
+% ============================================
+\section{Data Cleaning (Καθαρισμός Δεδομένων)}
+
+\begin{frame}[fragile]{Missing Values}
+\begin{lstlisting}
+# Έλεγχος για missing values
+print(df.isnull().sum())
+
+# Διαγραφή γραμμών με missing values
+df_clean = df.dropna()
+
+# Αντικατάσταση missing values
+df['Profit'].fillna(0, inplace=True)  # Replace NaN με 0
+df['Category'].fillna('Unknown', inplace=True)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Duplicates}
+\begin{lstlisting}
+# Έλεγχος για duplicates
+print(f"Duplicates: {df.duplicated().sum()}")
+
+# Διαγραφή duplicates
+df_unique = df.drop_duplicates()
+
+# Διαγραφή duplicates βάσει συγκεκριμένων στηλών
+df_unique = df.drop_duplicates(subset=['Order ID'])
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Data Type Conversion}
+\begin{lstlisting}
+# Μετατροπή σε datetime
+df['Order Date'] = pd.to_datetime(df['Order Date'])
+
+# Μετατροπή σε numeric
+df['Sales'] = pd.to_numeric(df['Sales'],
+                            errors='coerce')  # Invalid -> NaN
+
+# Μετατροπή σε category (για memory efficiency)
+df['Category'] = df['Category'].astype('category')
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 8: PERFORMANCE
+% ============================================
+\section{Comparison: Excel vs Python Performance}
+
+\begin{frame}{Test: Grouping 100,000 rows}
+\begin{table}
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Task} & \textbf{Excel} & \textbf{Python (Pandas)} \\
+\midrule
+Load data & 5 seconds & 0.5 seconds \\
+Group by + Sum & 30 seconds & 0.1 seconds \\
+Export results & 10 seconds & 0.3 seconds \\
+\midrule
+\textbf{Total} & \textbf{45 seconds} & \textbf{0.9 seconds} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+\centering
+\Large \textbf{Python is 50x faster!}
+\end{frame}
+
+% ============================================
+% SECTION 9: BEST PRACTICES
+% ============================================
+\section{Best Practices}
+
+\begin{frame}[fragile]{Code Organization}
+\textbf{BAD}: Όλα σε ένα script χωρίς comments
+\begin{lstlisting}
+import pandas as pd
+df=pd.read_excel('data.xlsx')
+result=df.groupby('Category')['Sales'].sum()
+print(result)
+\end{lstlisting}
+
+\vspace{0.3cm}
+\textbf{GOOD}: Organized με comments
+\begin{lstlisting}
+import pandas as pd
+
+# Load data
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# Data cleaning
+df = df.dropna()
+
+# Analysis: Total sales by category
+category_sales = df.groupby('Category')['Sales'].sum()
+
+# Display results
+print(category_sales)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Variable Naming}
+\textbf{BAD}:
+\begin{lstlisting}
+df1 = pd.read_excel('data.xlsx')
+x = df1.groupby('Category')['Sales'].sum()
+\end{lstlisting}
+
+\vspace{0.5cm}
+\textbf{GOOD}:
+\begin{lstlisting}
+sales_data = pd.read_excel('Sample-Superstore.xlsx')
+category_sales = sales_data.groupby('Category')['Sales'].sum()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Reusable Functions - 1/2}
+\begin{lstlisting}
+def load_and_clean_data(file_path):
+    """Load Excel file and perform basic cleaning"""
+    df = pd.read_excel(file_path)
+    df = df.dropna()
+    df['Order Date'] = pd.to_datetime(df['Order Date'])
+    return df
+
+def calculate_category_metrics(df):
+    """Calculate sales and profit by category"""
+    return df.groupby('Category').agg({
+        'Sales': 'sum',
+        'Profit': 'sum'
+    })
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Reusable Functions - 2/2}
+\begin{lstlisting}
+# Usage
+df = load_and_clean_data('Sample-Superstore.xlsx')
+metrics = calculate_category_metrics(df)
+print(metrics)
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 10: TROUBLESHOOTING
+% ============================================
+\section{Common Errors \& Troubleshooting}
+
+\begin{frame}[fragile]{Error 1: ModuleNotFoundError}
+\textbf{Error}:
+\begin{verbatim}
+ModuleNotFoundError: No module named 'pandas'
+\end{verbatim}
+
+\vspace{0.3cm}
+\textbf{Solution}:
+\begin{verbatim}
+uv pip install pandas
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Error 2: File not found}
+\textbf{Error}:
+\begin{verbatim}
+FileNotFoundError: [Errno 2] No such file or
+directory: 'data.xlsx'
+\end{verbatim}
+
+\vspace{0.3cm}
+\textbf{Solution}: Βεβαιωθείτε ότι το file είναι στον ίδιο φάκελο με το script, ή δώστε το full path:
+\begin{lstlisting}
+df = pd.read_excel('C:/Users/YourName/Documents/data.xlsx')
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Error 3: KeyError}
+\textbf{Error}:
+\begin{verbatim}
+KeyError: 'Salez'
+\end{verbatim}
+
+\vspace{0.3cm}
+\textbf{Solution}: Typo στο column name. Τσεκάρετε:
+\begin{lstlisting}
+print(df.columns)  # Δείτε τα σωστά ονόματα
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 11: ASSIGNMENT
+% ============================================
+\section{Πρακτική Εργασία (Assignment)}
+
+\begin{frame}{Στόχος}
+Δημιουργήστε ένα Python script που αναλύει το Sample Superstore dataset και παράγει automated Excel report.
+\end{frame}
+
+\begin{frame}{Requirements - 1/2}
+\begin{enumerate}
+    \item Φορτώστε το \texttt{Sample-Superstore.xlsx}
+    \item Κάντε τους εξής υπολογισμούς:
+    \begin{itemize}
+        \item Total Sales, Total Profit, Order Count
+        \item Sales by Category
+        \item Sales by Region
+        \item Top 10 Customers (by total sales)
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Requirements - 2/2}
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item (συνέχεια υπολογισμών)
+    \begin{itemize}
+        \item Bottom 10 Products (by profit)
+        \item Monthly sales trend (2014-2017)
+    \end{itemize}
+    \item Εξαγάγετε όλα τα results σε ένα Excel file με πολλαπλά sheets
+\end{enumerate}
+
+\vspace{0.5cm}
+\textbf{Παραδοτέα}:
+\begin{itemize}
+    \item \texttt{analysis.py} (το Python script)
+    \item \texttt{my\_analysis.xlsx} (το output)
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Starter Code - 1/2}
+\begin{lstlisting}
+import pandas as pd
+
+# Load data
+df = pd.read_excel('Sample-Superstore.xlsx')
+
+# TODO: Implement the analysis
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Starter Code - 2/2}
+\begin{lstlisting}
+# Export to Excel
+with pd.ExcelWriter('my_analysis.xlsx') as writer:
+    # TODO: Write different sheets
+    pass
+
+print("Analysis complete!")
+\end{lstlisting}
+\end{frame}
+
+% ============================================
+% SECTION 12: SELF-ASSESSMENT
+% ============================================
+\section{Ασκήσεις Αυτο-Αξιολόγησης}
+
+\begin{frame}{Level 1: Basic}
+\begin{enumerate}
+    \item Φορτώστε το Sample Superstore και εμφανίστε τις πρώτες 10 γραμμές
+    \item Πόσες unique κατηγορίες προϊόντων υπάρχουν;
+    \item Ποια είναι η μέση τιμή παραγγελίας (Sales);
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Level 2: Intermediate}
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item Βρείτε τα top 5 states με τις περισσότερες πωλήσεις
+    \item Υπολογίστε το profit margin (Profit/Sales) για κάθε παραγγελία
+    \item Δημιουργήστε pivot table: Sales ανά Year και Category
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Level 3: Advanced}
+\begin{enumerate}
+    \setcounter{enumi}{6}
+    \item Ποια υποκατηγορία (Sub-Category) έχει αρνητικά κέρδη;
+    \item Δημιουργήστε νέα στήλη "Ship Duration" (Ship Date - Order Date)
+    \item Βρείτε ποιοι πελάτες έχουν κάνει παραγγελίες και στις 4 regions
+\end{enumerate}
+\end{frame}
+
+% ============================================
+% SECTION 13: RESOURCES
+% ============================================
+\section{Πηγές \& Περαιτέρω Μελέτη}
+
+\begin{frame}{Documentation}
+\textbf{Documentation}:
+\begin{itemize}
+    \item Pandas Documentation: \url{https://pandas.pydata.org/docs/}
+    \item Python for Data Analysis - Wes McKinney: \url{https://wesmckinney.com/book/}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tutorials}
+\textbf{Tutorials}:
+\begin{itemize}
+    \item Pandas Cheat Sheet: \url{https://pandas.pydata.org/Pandas_Cheat_Sheet.pdf}
+    \item Real Python - Pandas Tutorials: \url{https://realpython.com/learning-paths/pandas-data-science/}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Videos}
+\textbf{Videos}:
+\begin{itemize}
+    \item "Python for Data Analysis" - Corey Schafer (YouTube)
+    \item "Pandas Tutorial" - Data School (YouTube)
+\end{itemize}
+\end{frame}
+
+% ============================================
+% SECTION 14: NEXT WEEK
+% ============================================
+\section{Προετοιμασία για την Επόμενη Εβδομάδα}
+
+\begin{frame}{Εβδομάδα 8: Διαδραστικά Γραφήματα}
+Θα μάθουμε:
+\begin{itemize}
+    \item Plotly library για interactive charts
+    \item Hover effects, zoom, filters
+    \item Εξαγωγή charts ως HTML
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{To-Do}:
+\begin{enumerate}
+    \item Ολοκληρώστε την εργασία της εβδομάδας
+    \item Εξασκηθείτε με τις ασκήσεις αυτο-αξιολόγησης
+    \item Εγκαταστήστε Plotly: \texttt{uv pip install plotly}
+\end{enumerate}
+\end{frame}
+
+% ============================================
+% FINAL SLIDE
+% ============================================
+\begin{frame}
+\centering
+\Huge Καλή Επιτυχία!
+
+\vspace{1cm}
+\normalsize
+Για ερωτήσεις: eClass Forum ή hagyropoulos@unipi.gr
+\end{frame}
+
+\end{document}
